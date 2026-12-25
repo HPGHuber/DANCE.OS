@@ -1,0 +1,81 @@
+{
+  "schema": "heaven-organism/v1",
+  "name": "HEAVEN Organismus",
+  "motto": "All is Sacred. All is Unique. All is Connected.",
+  "updatedAt": "2026-12-25",
+  "node": {
+    "id": "dance.os",
+    "name": "DANCE OS — Less Admin. More Dance.",
+    "role": "Organizer Operations Layer · Live Ticketing, Door Check-in, Crew, Cacao & Direct Payouts",
+    "liveUrl": "https://dance-os-delta.vercel.app/",
+    "repository": "https://github.com/HPGHuber/DANCE.OS",
+    "license": "AGPL-3.0-or-later",
+    "aiReadable": true,
+    "corsEnabled": true
+  },
+  "endpoints": {
+    "web": "https://dance-os-delta.vercel.app/",
+    "llmsTxt": "https://dance-os-delta.vercel.app/llms.txt",
+    "organismManifest": "https://dance-os-delta.vercel.app/organism.json",
+    "wellKnownManifest": "https://dance-os-delta.vercel.app/.well-known/heaven-organism.json",
+    "eventsJson": "https://dance-os-delta.vercel.app/events.json",
+    "deepLinks": {
+      "ecstaticDanceMunich": "https://dance-os-delta.vercel.app/?org=ecstatic-dance-munich",
+      "homeMuenchen": "https://dance-os-delta.vercel.app/?org=home-muenchen",
+      "liveCheckin": "https://dance-os-delta.vercel.app/?org=ecstatic-dance-munich&page=tickets",
+      "necoPayouts": "https://dance-os-delta.vercel.app/?org=ecstatic-dance-munich&page=neco"
+    }
+  },
+  "pilotOrganizations": [
+    {
+      "name": "Ecstatic Dance Munich",
+      "handle": "ecstatic-dance-munich",
+      "spaceId": "ecstatic-munich",
+      "website": "https://www.ecstatic-dance-munich.de/",
+      "spiritHeavenUrl": "https://spiritheaven.vercel.app/?event=ecstatic-munich",
+      "bridgeUrl": "https://neco.web.app/spiritheaven?org=ecstatic-dance-munich"
+    },
+    {
+      "name": "H•OM•E München",
+      "handle": "home-muenchen",
+      "spaceId": "home-muenchen",
+      "website": "https://h-om-e.eu/programm",
+      "spiritHeavenUrl": "https://spiritheaven.vercel.app/?event=home-muenchen",
+      "bridgeUrl": "https://neco.web.app/spiritheaven?org=home-muenchen"
+    }
+  ],
+  "organs": [
+    {
+      "id": "spiritheaven.heart",
+      "name": "SpiritHeaven",
+      "liveUrl": "https://spiritheaven.vercel.app/",
+      "wellKnown": "https://spiritheaven.vercel.app/.well-known/heaven-organism.json",
+      "repository": "https://github.com/HPGHuber/SpiritHeaven",
+      "status": "live"
+    },
+    {
+      "id": "neco.flow",
+      "name": "NECO.WORLD & SpiritHeaven Bridge",
+      "liveUrl": "https://neco.web.app/",
+      "bridgeApi": "https://neco.web.app/api/spiritheaven-bridge",
+      "syncApi": "https://neco.web.app/api/neco-flow?action=sync&handle={handle}",
+      "repository": "https://github.com/HPGHuber/neco.world",
+      "status": "live"
+    },
+    {
+      "id": "aya.did",
+      "name": "AYA°DID / GlobalHumanStack",
+      "liveUrl": "https://world-pass-electronica.vercel.app",
+      "repository": "https://github.com/HPGHuber/GlobalHumanStack",
+      "status": "connected-preview"
+    },
+    {
+      "id": "dance.os",
+      "name": "DANCE OS",
+      "liveUrl": "https://dance-os-delta.vercel.app/",
+      "wellKnown": "https://dance-os-delta.vercel.app/.well-known/heaven-organism.json",
+      "repository": "https://github.com/HPGHuber/DANCE.OS",
+      "status": "live"
+    }
+  ]
+}

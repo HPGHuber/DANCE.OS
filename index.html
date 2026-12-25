@@ -1,53 +1,902 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101711"><title>DANCE OS — Less Admin. More Dance.</title>
+<html lang="de"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101711">
+<meta name="description" content="DANCE OS — Less Admin. More Dance. Live-Veranstalter-OS für Ecstatic Dance Munich & H•OM•E, verbunden mit SpiritHeaven & NECO.WORLD (HEAVEN Organismus).">
+<link rel="alternate" type="application/json" title="HEAVEN Organismus Manifest" href="/.well-known/heaven-organism.json">
+<link rel="alternate" type="application/json" title="DANCE OS Events API" href="/events.json">
+<title>DANCE OS — Less Admin. More Dance. · Ecstatic Dance Munich × SpiritHeaven × NECO</title>
+<script src="https://neco.web.app/spiritheaven-connect.js" defer></script>
 <style>
-:root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;background:#101711;color:#edf2eb;--bg:#101711;--panel:#19221b;--line:#344136;--muted:#95a294;--lime:#d8f36e}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}.app{min-height:100vh;display:grid;grid-template-columns:235px 1fr}.side{background:#151e17;border-right:1px solid #29362c;padding:22px 15px;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:11px;margin:3px 4px 26px}.mark{width:37px;height:37px;border-radius:12px;background:var(--lime);color:#172012;display:grid;place-items:center;font-weight:950;font-size:23px}.brand strong{letter-spacing:2px}.brand small{display:block;color:#829084;font-size:9px;letter-spacing:1px;margin-top:3px}.orgselect{width:100%;padding:11px;background:#222e24;border:1px solid #354337;border-radius:8px;color:#dce5d9;margin-bottom:23px}.navlabel{font-size:9px;letter-spacing:1.6px;color:#738174;margin:0 0 9px 10px}.nav button{display:flex;gap:11px;align-items:center;width:100%;border:0;background:none;color:#a6b2a6;text-align:left;padding:11px 10px;border-radius:8px;margin:2px 0;cursor:pointer;font-size:12px}.nav button.active,.nav button:hover{background:#29372b;color:var(--lime)}.sidefoot{margin-top:auto;border-top:1px solid #29362c;padding-top:16px;color:#b9c4b9;font-size:11px;line-height:1.7}.main{min-width:0}header{height:62px;border-bottom:1px solid #29362c;display:flex;align-items:center;justify-content:space-between;padding:0 4%;color:#849286;font-size:11px}.online{color:#c6e779;font-size:9px;letter-spacing:1px}.content{max-width:1450px;margin:auto;padding:30px 4% 24px}.intro{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.eyebrow{font-size:9px;color:var(--lime);letter-spacing:1.7px;font-weight:800}.intro h1{font-size:30px;letter-spacing:-1px;margin:8px 0 5px}.intro p,.muted{font-size:12px;color:var(--muted);margin:0}.btn{background:var(--lime);color:#182012;border:0;border-radius:8px;padding:11px 15px;font-weight:800;cursor:pointer}.btn.secondary{background:#29372b;color:#e5eee1;border:1px solid #405044}.btn.danger{background:#4b2824;color:#ffd9d2}.btn.small{padding:7px 10px;font-size:11px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}.stat,.panel,.module{background:var(--panel);border:1px solid #2b382d;border-radius:12px}.stat{padding:15px}.stat label{font-size:10px;color:#95a195}.stat strong{display:block;font-size:25px;margin:10px 0 3px}.stat small{font-size:10px;color:#79877b}.columns{display:grid;grid-template-columns:1.2fr 1fr;gap:13px}.panel{padding:17px;min-width:0}.panel h2{font-size:14px;margin:0 0 5px}.panel .muted{font-size:10px;margin-bottom:14px}.event,.listrow{display:flex;align-items:center;gap:11px;padding:12px 0;border-top:1px solid #2b382d}.date{background:#2b382d;border-radius:8px;padding:8px;color:var(--lime);text-align:center;font-weight:850;font-size:14px;min-width:43px}.date small{display:block;color:#a5b09f;font-size:8px}.eventinfo{flex:1;min-width:0}.eventinfo b{font-size:11px}.eventinfo small{display:block;color:#849185;font-size:9px;margin-top:4px}.task{width:100%;display:flex;align-items:center;gap:9px;padding:10px 0;border:0;border-top:1px solid #2b382d;background:none;color:#dfe7dd;text-align:left;font-size:10px;cursor:pointer}.task span:nth-child(2){flex:1}.task small{color:#829084}.task.done span:nth-child(2){text-decoration:line-through;color:#819083}.modules{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:14px}.module{padding:14px}.module b{font-size:11px}.module p{font-size:9px;color:#89968a;margin:5px 0 0}.module em{font-size:8px;color:#c5e56b;font-style:normal;letter-spacing:1px}.pagegrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.formrow{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.field{display:flex;flex-direction:column;gap:5px;flex:1;min-width:130px}.field label{font-size:10px;color:#9eab9f}.field input,.field select,.field textarea,.search{width:100%;padding:10px;background:#101711;border:1px solid #3b493d;border-radius:7px;color:#edf2eb;min-width:0}.table{width:100%;border-collapse:collapse;font-size:11px}.table th,.table td{text-align:left;padding:10px 7px;border-bottom:1px solid #2b382d}.table th{font-size:9px;color:#849185;font-weight:600}.pill{display:inline-block;padding:4px 7px;border-radius:20px;background:#2c3a2c;color:#c8e879;font-size:9px}.empty{padding:25px;text-align:center;color:#8e9b90;font-size:11px}.rowactions{display:flex;gap:6px;flex-wrap:wrap}.checkinbox{background:#222e24;border:1px solid #3b4b3d;padding:15px;border-radius:10px}.checkinresult{font-size:11px;margin-top:10px;min-height:18px}.modalbg{position:fixed;inset:0;background:#000b;display:none;place-items:center;padding:18px;z-index:5}.modal{width:min(500px,100%);max-height:90vh;overflow:auto;background:#19231b;border:1px solid #405041;border-radius:15px;padding:22px}.modalhead{display:flex;justify-content:space-between;align-items:center}.modal h2{font-size:18px;margin:4px 0}.x{background:none;border:0;color:white;font-size:24px;cursor:pointer}.modal .field{margin:11px 0}.notice{font-size:10px;color:#c9d5c7;background:#202d22;border:1px solid #354438;border-radius:8px;padding:10px;line-height:1.5}.footer{display:flex;justify-content:space-between;padding:24px 0;color:#6d7a6e;font-size:9px}.hide{display:none!important}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.toolbar .search{max-width:260px}.metric{font-size:21px;font-weight:800}.bar{height:5px;background:#354437;border-radius:8px;margin-top:6px}.bar i{display:block;height:5px;background:var(--lime);border-radius:8px}
-@media(max-width:900px){.app{grid-template-columns:190px 1fr}.stats{grid-template-columns:repeat(2,1fr)}.columns,.pagegrid{grid-template-columns:1fr}.modules{grid-template-columns:repeat(2,1fr)}}@media(max-width:620px){.app{display:block}.side{padding:10px 12px;border-right:0;border-bottom:1px solid #29362c}.brand{margin:0 0 9px}.brand .mark{width:30px;height:30px}.orgselect{margin-bottom:8px;padding:8px}.nav{display:flex;overflow:auto;gap:4px}.navlabel,.sidefoot{display:none}.nav button{white-space:nowrap;width:auto;padding:9px;font-size:10px}.nav button span:last-child{display:inline}header{height:48px}.content{padding:22px 13px}.intro h1{font-size:24px}.intro .btn{padding:10px}.stats{gap:7px}.stat{padding:11px}.stat strong{font-size:21px}.modules{grid-template-columns:1fr 1fr}.panel{padding:13px}.table{font-size:10px}.table th,.table td{padding:8px 4px}.footer{font-size:8px}}
-</style></head>
-<body><div class="app"><aside class="side"><div class="brand"><div class="mark">D</div><div><strong>DANCE OS</strong><small>EVENT OPERATING SYSTEM</small></div></div><select class="orgselect" id="org"><option>Ecstatic Dance Munich</option><option>H•OM•E</option></select><div class="navlabel">WORKSPACE</div><nav class="nav" id="nav">
-<button class="active" data-page="overview"><span>◫</span><span>Overview</span></button><button data-page="events"><span>▦</span><span>Events</span></button><button data-page="tickets"><span>▣</span><span>Tickets</span></button><button data-page="crew"><span>♧</span><span>Crew</span></button><button data-page="ritual"><span>☕</span><span>Cacao & Ritual</span></button><button data-page="artists"><span>♫</span><span>Artists</span></button><button data-page="finance"><span>€</span><span>Finance</span></button>
-</nav><div class="sidefoot">DANCE OS Pilot · 0.2.0<br><span style="color:#819083">Local demo workspace</span></div></aside>
-<main class="main"><header><span>DANCE OS &nbsp; / &nbsp; <b id="crumb">Overview</b></span><span class="online">● &nbsp; DEMO MODE</span></header><section class="content"><div class="intro"><div><div class="eyebrow">✦ &nbsp; LESS ADMIN. MORE DANCE.</div><h1 id="heading">Servus. Willkommen zurück.</h1><p id="subtitle">Alles für eure nächste gemeinsame Tanzreise.</p></div><button class="btn" id="primary">＋ Neues Event</button></div><div id="view"></div><div class="footer"><span>DANCE OS · COMMUNITY PILOT 0.2.0</span><span>Open Source by design ♥</span></div></section></main></div>
-<div class="modalbg" id="modal"><div class="modal"><div class="modalhead"><div><div class="eyebrow" id="modaleyebrow">DANCE OS</div><h2 id="modaltitle">Neu anlegen</h2></div><button class="x" id="close">×</button></div><form id="modalform"><div id="modalfields"></div><div class="rowactions"><button class="btn" type="submit">Speichern</button><button class="btn secondary" type="button" id="cancel">Abbrechen</button></div></form></div></div>
+:root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;background:#101711;color:#edf2eb;--bg:#101711;--panel:#19221b;--line:#344136;--muted:#95a294;--lime:#d8f36e;--teal:#38bdf8;--amber:#f5cb8b;--rose:#ffb58d}
+*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}
+a{color:var(--lime);text-decoration:none}a:hover{text-decoration:underline}
+.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}
+.side{background:#151e17;border-right:1px solid #29362c;padding:22px 15px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:11px;margin:3px 4px 20px}
+.mark{width:37px;height:37px;border-radius:12px;background:var(--lime);color:#172012;display:grid;place-items:center;font-weight:950;font-size:23px}
+.brand strong{letter-spacing:2px}.brand small{display:block;color:#829084;font-size:9px;letter-spacing:1px;margin-top:3px}
+.orgselect{width:100%;padding:11px;background:#222e24;border:1px solid #354337;border-radius:8px;color:#dce5d9;margin-bottom:18px;font-weight:700}
+.navlabel{font-size:9px;letter-spacing:1.6px;color:#738174;margin:10px 0 8px 10px}
+.nav button{display:flex;gap:11px;align-items:center;width:100%;border:0;background:none;color:#a6b2a6;text-align:left;padding:10px 10px;border-radius:8px;margin:2px 0;cursor:pointer;font-size:12px}
+.nav button.active,.nav button:hover{background:#29372b;color:var(--lime)}
+.sidefoot{margin-top:auto;border-top:1px solid #29362c;padding-top:14px;color:#b9c4b9;font-size:11px;line-height:1.65}
+.sidefoot a{display:inline-block;margin-top:4px;font-size:10px}
+.main{min-width:0}
+header{min-height:62px;border-bottom:1px solid #29362c;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 4%;color:#849286;font-size:11px}
+.statusrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.online{color:#c6e779;font-size:10px;letter-spacing:.8px;font-weight:700}
+.online.warn{color:var(--amber)}
+.content{max-width:1450px;margin:auto;padding:26px 4% 28px}
+.intro{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.eyebrow{font-size:9px;color:var(--lime);letter-spacing:1.7px;font-weight:800}
+.intro h1{font-size:29px;letter-spacing:-.8px;margin:6px 0 5px}
+.intro p,.muted{font-size:12px;color:var(--muted);margin:0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{background:var(--lime);color:#182012;border:0;border-radius:8px;padding:10px 14px;font-weight:800;cursor:pointer;font-size:12px;display:inline-flex;align-items:center;gap:6px}
+.btn.secondary{background:#29372b;color:#e5eee1;border:1px solid #405044}
+.btn.teal{background:#0e6e73;color:#f0fdfa;border:1px solid #1e8f96}
+.btn.danger{background:#4b2824;color:#ffd9d2}
+.btn.small{padding:6px 10px;font-size:11px}
+.btn:disabled{opacity:.55;cursor:wait}
+.banner{background:linear-gradient(135deg,#1d2d20,#162426);border:1px solid #3c5442;border-radius:14px;padding:15px 18px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.banner strong{color:#fff;font-size:13px;display:block;margin-bottom:3px}
+.banner span{font-size:11px;color:#b7c9bb}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.stat,.panel,.module{background:var(--panel);border:1px solid #2b382d;border-radius:12px}
+.stat{padding:15px}.stat label{font-size:10px;color:#95a195}.stat strong{display:block;font-size:24px;margin:8px 0 3px}.stat small{font-size:10px;color:#79877b}
+.columns{display:grid;grid-template-columns:1.25fr 1fr;gap:13px}
+.panel{padding:17px;min-width:0;margin-bottom:13px}
+.panel h2{font-size:14px;margin:0 0 5px}.panel .muted{font-size:11px;margin-bottom:12px}
+.event,.listrow{display:flex;align-items:center;gap:11px;padding:12px 0;border-top:1px solid #2b382d}
+.date{background:#2b382d;border-radius:8px;padding:8px;color:var(--lime);text-align:center;font-weight:850;font-size:14px;min-width:46px}
+.date small{display:block;color:#a5b09f;font-size:8px}
+.eventinfo{flex:1;min-width:0}.eventinfo b{font-size:12px}.eventinfo small{display:block;color:#849185;font-size:10px;margin-top:3px}
+.task{width:100%;display:flex;align-items:center;gap:9px;padding:10px 0;border:0;border-top:1px solid #2b382d;background:none;color:#dfe7dd;text-align:left;font-size:11px;cursor:pointer}
+.task span:nth-child(2){flex:1}.task small{color:#829084}.task.done span:nth-child(2){text-decoration:line-through;color:#819083}
+.modules{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:6px}
+.module{padding:14px}.module b{font-size:12px}.module p{font-size:10px;color:#89968a;margin:5px 0 0}.module em{font-size:9px;color:#c5e56b;font-style:normal;letter-spacing:1px}
+.pagegrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.formrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.field{display:flex;flex-direction:column;gap:5px;flex:1;min-width:140px;margin-bottom:10px}
+.field label{font-size:10px;color:#9eab9f;font-weight:600}
+.field input,.field select,.field textarea,.search{width:100%;padding:10px;background:#101711;border:1px solid #3b493d;border-radius:7px;color:#edf2eb;min-width:0;font-size:12px}
+.table{width:100%;border-collapse:collapse;font-size:11px}
+.table th,.table td{text-align:left;padding:10px 7px;border-bottom:1px solid #2b382d;vertical-align:middle}
+.table th{font-size:9px;color:#849185;font-weight:700;text-transform:uppercase;letter-spacing:.6px}
+.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#2c3a2c;color:#c8e879;font-size:10px;font-weight:700;white-space:nowrap}
+.pill.teal{background:#12383b;color:#7dd3fc}
+.pill.warn{background:#3e311a;color:var(--amber)}
+.pill.done{background:#1f3b28;color:#86efac}
+.empty{padding:24px;text-align:center;color:#8e9b90;font-size:11px}
+.rowactions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.checkinbox{background:#222e24;border:1px solid #3b4b3d;padding:15px;border-radius:10px}
+.checkinresult{font-size:11px;margin-top:10px;min-height:18px;font-weight:600}
+.modalbg{position:fixed;inset:0;background:#000b;display:none;place-items:center;padding:18px;z-index:20}
+.modal{width:min(540px,100%);max-height:90vh;overflow:auto;background:#19231b;border:1px solid #405041;border-radius:15px;padding:22px}
+.modalhead{display:flex;justify-content:space-between;align-items:center}.modal h2{font-size:18px;margin:4px 0}
+.x{background:none;border:0;color:white;font-size:24px;cursor:pointer}
+.notice{font-size:11px;color:#c9d5c7;background:#202d22;border:1px solid #354438;border-radius:9px;padding:11px 13px;line-height:1.55;margin-bottom:12px}
+.notice.warn{background:#2d2517;border-color:#5d4723;color:#fde68a}
+.codebox{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;background:#101711;border:1px solid #2f3d32;border-radius:8px;padding:9px 11px;color:#c8e879;word-break:break-all}
+.toast{position:fixed;bottom:18px;right:18px;background:#1f3122;border:1px solid var(--lime);color:#fff;padding:11px 15px;border-radius:10px;font-size:12px;font-weight:600;box-shadow:0 12px 30px #0008;z-index:30;display:none;max-width:380px}
+.footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:24px 0;color:#6d7a6e;font-size:10px;border-top:1px solid #222e24;margin-top:18px}
+.hide{display:none!important}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.metric{font-size:22px;font-weight:800}
+.bar{height:5px;background:#354437;border-radius:8px;margin-top:6px}.bar i{display:block;height:5px;background:var(--lime);border-radius:8px}
+@media(max-width:920px){.app{grid-template-columns:205px 1fr}.stats{grid-template-columns:repeat(2,1fr)}.columns,.pagegrid{grid-template-columns:1fr}.modules{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.app{display:block}.side{padding:10px 12px;border-right:0;border-bottom:1px solid #29362c}.brand{margin:0 0 9px}.brand .mark{width:30px;height:30px;font-size:18px}.orgselect{margin-bottom:8px;padding:8px}.nav{display:flex;overflow:auto;gap:4px}.navlabel,.sidefoot{display:none}.nav button{white-space:nowrap;width:auto;padding:8px 10px;font-size:11px}.content{padding:18px 13px}.intro h1{font-size:23px}.stats{gap:8px}.stat{padding:11px}.stat strong{font-size:20px}.modules{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <div class="mark">D</div>
+      <div><strong>DANCE OS</strong><small>HEAVEN ORGANISMUS · LIVE</small></div>
+    </div>
+    <select class="orgselect" id="org" aria-label="Organisation wählen">
+      <option value="Ecstatic Dance Munich">Ecstatic Dance Munich</option>
+      <option value="H•OM•E">H•OM•E</option>
+    </select>
+    <div class="navlabel">OPERATIONS</div>
+    <nav class="nav" id="nav">
+      <button class="active" data-page="overview"><span>◫</span><span>Overview</span></button>
+      <button data-page="events"><span>▦</span><span>Events &amp; Feed</span></button>
+      <button data-page="tickets"><span>▣</span><span>Tickets &amp; Live Check-in</span></button>
+      <button data-page="neco"><span>💧</span><span>NECO &amp; Auszahlung</span></button>
+      <button data-page="crew"><span>♧</span><span>Crew &amp; Schichten</span></button>
+      <button data-page="ritual"><span>☕</span><span>Cacao &amp; Ritual</span></button>
+      <button data-page="artists"><span>♫</span><span>Artists &amp; DJs</span></button>
+      <button data-page="finance"><span>€</span><span>Finanzen &amp; Export</span></button>
+    </nav>
+    <div class="sidefoot">
+      <strong>DANCE OS · 1.0 Live</strong><br>
+      <span style="color:#819083">Connected to SpiritHeaven &amp; NECO Bridge</span><br>
+      <a href="https://spiritheaven.vercel.app/?event=ecstatic-munich" target="_blank" rel="noopener">✦ SpiritHeaven öffnen ↗</a><br>
+      <a href="https://neco.web.app/spiritheaven?org=ecstatic-dance-munich" target="_blank" rel="noopener">💧 NECO Bridge öffnen ↗</a><br>
+      <a href="/.well-known/heaven-organism.json" target="_blank" rel="noopener">🌱 heaven-organism.json ↗</a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header>
+      <span>DANCE OS &nbsp; / &nbsp; <b id="crumb">Overview</b> &nbsp; · &nbsp; <span id="org-handle-badge">@ecstatic-dance-munich</span></span>
+      <div class="statusrow">
+        <span class="online" id="bridge-status">● VERBINDE MIT NECO BRIDGE…</span>
+        <button class="btn secondary small" id="sync-btn" type="button">↻ Live-Sync</button>
+        <a class="btn secondary small" id="header-sh-link" href="https://spiritheaven.vercel.app/?event=ecstatic-munich" target="_blank" rel="noopener">SpiritHeaven ↗</a>
+      </div>
+    </header>
+    <section class="content">
+      <div class="intro">
+        <div>
+          <div class="eyebrow">✦ &nbsp; LESS ADMIN. MORE DANCE. · HEAVEN ORGANISMUS</div>
+          <h1 id="heading">Servus. Willkommen zurück.</h1>
+          <p id="subtitle">Live-Veranstalter-Cockpit verbunden mit SpiritHeaven &amp; NECO.WORLD.</p>
+        </div>
+        <div class="actions">
+          <button class="btn" id="primary" type="button">＋ Neues Event</button>
+        </div>
+      </div>
+      <div id="view"></div>
+      <div class="footer">
+        <span>DANCE OS · HEAVEN ORGANISMUS · Open Source (AGPL-3.0 / Apache-2.0)</span>
+        <span>
+          <a href="https://spiritheaven.vercel.app/" target="_blank" rel="noopener">SpiritHeaven</a> ·
+          <a href="https://neco.web.app/" target="_blank" rel="noopener">NECO.WORLD</a> ·
+          <a href="/events.json" target="_blank" rel="noopener">events.json</a> ·
+          <a href="/llms.txt" target="_blank" rel="noopener">llms.txt</a>
+        </span>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modalbg" id="modal">
+  <div class="modal">
+    <div class="modalhead">
+      <div><div class="eyebrow" id="modaleyebrow">DANCE OS</div><h2 id="modaltitle">Neu anlegen</h2></div>
+      <button class="x" id="close" type="button">×</button>
+    </div>
+    <form id="modalform">
+      <div id="modalfields"></div>
+      <div class="rowactions">
+        <button class="btn" type="submit">Speichern</button>
+        <button class="btn secondary" type="button" id="cancel">Abbrechen</button>
+      </div>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
 <script>
-const KEY='dance-os-pilot-v02';
-const seed=()=>({events:[{id:'e1',org:'Ecstatic Dance Munich',name:'Ecstatic Dance Munich · Winter Gathering',date:'2026-12-19',time:'18:30',venue:'München',capacity:180,status:'Geplant'},{id:'e2',org:'H•OM•E',name:'Free AbunDance',date:'2026-12-20',time:'16:00',venue:'H•OM•E · München',capacity:100,status:'Geplant'}],tickets:[{id:'T-1001',org:'Ecstatic Dance Munich',eventId:'e1',guest:'Mira Beispiel',email:'mira@example.org',type:'Standard',price:20,checked:false},{id:'T-1002',org:'Ecstatic Dance Munich',eventId:'e1',guest:'Jonas Beispiel',email:'jonas@example.org',type:'Supporter',price:30,checked:true},{id:'T-1003',org:'H•OM•E',eventId:'e2',guest:'Alex Demo',email:'alex@example.org',type:'Standard',price:18,checked:false}],shifts:[{id:'s1',org:'Ecstatic Dance Munich',eventId:'e1',role:'Einlass',person:'Lena',time:'17:30–19:00',status:'Bestätigt'},{id:'s2',org:'Ecstatic Dance Munich',eventId:'e1',role:'Cacao-Bar',person:'Noah',time:'18:00–21:00',status:'Bestätigt'},{id:'s3',org:'H•OM•E',eventId:'e2',role:'Aufbau',person:'',time:'14:30–16:00',status:'Offen'}],items:[{id:'i1',org:'Ecstatic Dance Munich',name:'Bio Cacao',category:'Cacao',qty:5,unit:'kg',min:2},{id:'i2',org:'Ecstatic Dance Munich',name:'Räucherbündel',category:'Räuchern',qty:8,unit:'Stück',min:3},{id:'i3',org:'Ecstatic Dance Munich',name:'Trinkbecher',category:'Bar',qty:60,unit:'Stück',min:20},{id:'i4',org:'H•OM•E',name:'Bio Cacao',category:'Cacao',qty:3,unit:'kg',min:2}],tasks:[{id:'t1',org:'Ecstatic Dance Munich',eventId:'e1',name:'Raum & Tanzfläche vorbereiten',done:true,group:'Venue'},{id:'t2',org:'Ecstatic Dance Munich',eventId:'e1',name:'DJ und Musik bestätigen',done:true,group:'Artists'},{id:'t3',org:'Ecstatic Dance Munich',eventId:'e1',name:'Helfer-Schichten besetzen',done:false,group:'Crew'},{id:'t4',org:'Ecstatic Dance Munich',eventId:'e1',name:'Cacao einkaufen und vorbereiten',done:false,group:'Cacao'},{id:'t5',org:'Ecstatic Dance Munich',eventId:'e1',name:'Räucherwerk & Lüftung abstimmen',done:false,group:'Ritual'},{id:'t6',org:'Ecstatic Dance Munich',eventId:'e1',name:'Einlassgerät / Gästeliste testen',done:false,group:'Tickets'}],artists:[{id:'a1',org:'Ecstatic Dance Munich',name:'DJ Sunflower',role:'DJ',fee:350,eventId:'e1',status:'Angefragt'},{id:'a2',org:'H•OM•E',name:'Live Percussion',role:'Musik',fee:180,eventId:'e2',status:'Bestätigt'}],expenses:[{id:'x1',org:'Ecstatic Dance Munich',label:'Raummiete',amount:450,eventId:'e1',kind:'Ausgabe'},{id:'x2',org:'Ecstatic Dance Munich',label:'DJ Honorar',amount:350,eventId:'e1',kind:'Ausgabe'},{id:'x3',org:'Ecstatic Dance Munich',label:'Tickets (Demo)',amount:2100,eventId:'e1',kind:'Einnahme'}]});
-let db;try{db=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){db=seed()}
-let org='Ecstatic Dance Munich',page='overview',modalType='';
-const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
-function list(k){return db[k].filter(x=>x.org===org)}
-function eventName(id){return db.events.find(e=>e.id===id)?.name||'–'}
-function dateFmt(d){if(!d)return'–';return new Date(d+'T12:00:00').toLocaleDateString('de-DE',{day:'2-digit',month:'short',year:'numeric'})}
-function setPage(p){page=p;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render()}
-function heading(title,sub){$('heading').textContent=title;$('subtitle').textContent=sub;$('crumb').textContent=title;$('primary').textContent=({overview:'＋ Neues Event',events:'＋ Neues Event',tickets:'＋ Ticket erfassen',crew:'＋ Schicht anlegen',ritual:'＋ Bestand hinzufügen',artists:'＋ Artist hinzufügen',finance:'＋ Buchung erfassen'})[page]}
-function panel(title,sub,body){return '<section class="panel"><h2>'+title+'</h2>'+(sub?'<p class="muted">'+sub+'</p>':'')+body+'</section>'}
-function empty(t){return '<div class="empty">'+t+'</div>'}
-function eventOptions(){return list('events').map(e=>'<option value="'+e.id+'">'+esc(e.name)+'</option>').join('')}
-function renderOverview(){let ev=list('events'),tk=list('tickets'),sh=list('shifts'),checked=tk.filter(t=>t.checked).length,open=sh.filter(s=>!s.person||s.status==='Offen').length,rev=tk.reduce((a,t)=>a+Number(t.price||0),0);let tasks=list('tasks'),done=tasks.filter(t=>t.done).length;
-return '<div class="stats"><div class="stat"><label>Events geplant</label><strong>'+ev.length+'</strong><small>In diesem Workspace</small></div><div class="stat"><label>Tickets erfasst</label><strong>'+tk.length+'</strong><small>'+checked+' bereits eingecheckt</small></div><div class="stat"><label>Crew-Schichten</label><strong>'+sh.filter(s=>s.person).length+' / '+sh.length+'</strong><small>'+open+' noch offen</small></div><div class="stat"><label>Erfasster Ticketwert</label><strong>€ '+rev.toLocaleString('de-DE')+'</strong><small>Demo-Buchungen, kein Zahlungsstatus</small></div></div><div class="columns">'+panel('Nächste Events','Veranstaltungen im aktuellen Workspace',ev.length?ev.sort((a,b)=>a.date.localeCompare(b.date)).map(e=>'<div class="event"><div class="date">'+e.date.slice(8,10)+'<small>'+new Date(e.date+'T12:00:00').toLocaleDateString('de-DE',{month:'short'}).toUpperCase()+'</small></div><div class="eventinfo"><b>'+esc(e.name)+'</b><small>'+dateFmt(e.date)+' · '+esc(e.time)+' · '+esc(e.venue)+'</small></div><span class="pill">'+esc(e.status)+'</span></div>').join(''):empty('Noch keine Events.'))+panel('Event-Checkliste',ev[0]?esc(ev[0].name):'Erstelle zuerst ein Event', '<div class="metric">'+done+' / '+tasks.length+'</div><div class="bar"><i style="width:'+(tasks.length?done/tasks.length*100:0)+'%"></i></div>'+tasks.map(t=>'<button class="task '+(t.done?'done':'')+'" data-task="'+t.id+'"><span>'+(t.done?'✓':'○')+'</span><span>'+esc(t.name)+'</span><small>'+esc(t.group)+'</small></button>').join(''))+'</div><div class="modules"><div class="module"><em>01 · GÄSTE</em><br><b>Ticketing & Check-in</b><p>Gästeliste, Buchungen und Einlass</p></div><div class="module"><em>02 · TEAM</em><br><b>Crew & Volunteers</b><p>Schichten, Zuständigkeiten und Aufgaben</p></div><div class="module"><em>03 · BAR</em><br><b>Cacao & Bestand</b><p>Einkauf, Lager und Material</p></div></div>'}
-function renderEvents(){let es=list('events');return panel('Eventkalender','Events anlegen, bearbeiten und organisieren','<div class="toolbar"><span class="pill">'+es.length+' Events</span></div>'+(es.length?'<div style="overflow:auto"><table class="table"><thead><tr><th>Event</th><th>Datum</th><th>Ort</th><th>Kapazität</th><th>Status</th><th></th></tr></thead><tbody>'+es.map(e=>'<tr><td><b>'+esc(e.name)+'</b><br><small>'+esc(e.time)+'</small></td><td>'+dateFmt(e.date)+'</td><td>'+esc(e.venue)+'</td><td>'+e.capacity+'</td><td><span class="pill">'+esc(e.status)+'</span></td><td><button class="btn secondary small" data-edit-event="'+e.id+'">Bearbeiten</button></td></tr>').join('')+'</tbody></table></div>':empty('Noch keine Events angelegt.'))}
-function renderTickets(){let ts=list('tickets');return '<div class="pagegrid">'+panel('Einlass-Check-in','Ticketcode eingeben oder Gästeliste unten auswählen','<div class="checkinbox"><div class="field"><label>Ticket-ID</label><input id="checkcode" placeholder="z. B. T-1001"></div><button class="btn" id="checkbtn" style="margin-top:9px">Check-in prüfen</button><div class="checkinresult" id="checkresult"></div></div>')+panel('Ticketübersicht','Manuell erfasste Testbuchungen','<div class="metric">'+ts.length+' Gäste</div><p class="muted">Ticketumsatz: € '+ts.reduce((a,t)=>a+Number(t.price||0),0).toLocaleString('de-DE')+'</p><button class="btn secondary small" id="exporttickets">Gästeliste CSV exportieren</button></div>')+'</div>'+panel('Gästeliste','Demo-Gäste und Testbuchungen',ts.length?'<div style="overflow:auto"><table class="table"><thead><tr><th>Ticket</th><th>Name</th><th>Typ</th><th>Preis</th><th>Einlass</th><th></th></tr></thead><tbody>'+ts.map(t=>'<tr><td><b>'+esc(t.id)+'</b></td><td>'+esc(t.guest)+'<br><small>'+esc(t.email)+'</small></td><td>'+esc(t.type)+'</td><td>€ '+Number(t.price).toFixed(2)+'</td><td><span class="pill">'+(t.checked?'Eingecheckt':'Offen')+'</span></td><td><button class="btn secondary small" data-check="'+t.id+'">'+(t.checked?'Undo':'Einlass')+'</button></td></tr>').join('')+'</tbody></table></div>':empty('Noch keine Tickets.'))}
-function renderCrew(){let ss=list('shifts');return panel('Crew- & Volunteer-Planung','Schichten, Rollen und offene Besetzungen',ss.length?'<div style="overflow:auto"><table class="table"><thead><tr><th>Rolle</th><th>Person</th><th>Zeit</th><th>Event</th><th>Status</th><th></th></tr></thead><tbody>'+ss.map(s=>'<tr><td><b>'+esc(s.role)+'</b></td><td>'+esc(s.person||'Noch offen')+'</td><td>'+esc(s.time)+'</td><td>'+esc(eventName(s.eventId))+'</td><td><span class="pill">'+(s.person?'Besetzt':'Offen')+'</span></td><td><button class="btn secondary small" data-assign="'+s.id+'"> '+(s.person?'Ändern':'Besetzen')+'</button></td></tr>').join('')+'</tbody></table></div>':empty('Noch keine Schichten.'))}
-function renderRitual(){let its=list('items');return panel('Cacao, Räuchern & Material','Bestand im jeweiligen Community-Workspace verwalten',its.length?'<div style="overflow:auto"><table class="table"><thead><tr><th>Artikel</th><th>Kategorie</th><th>Bestand</th><th>Mindestmenge</th><th>Aktion</th></tr></thead><tbody>'+its.map(i=>'<tr><td><b>'+esc(i.name)+'</b></td><td>'+esc(i.category)+'</td><td><span class="pill">'+i.qty+' '+esc(i.unit)+'</span> '+(i.qty<=i.min?'<small style="color:#ffb58d">Nachbestellen</small>':'')+'</td><td>'+i.min+' '+esc(i.unit)+'</td><td><div class="rowactions"><button class="btn secondary small" data-stock="'+i.id+'" data-delta="-1">−</button><button class="btn secondary small" data-stock="'+i.id+'" data-delta="1">+</button></div></td></tr>').join('')+'</tbody></table></div>':empty('Noch keine Bestände.'))}
-function renderArtists(){let as=list('artists');return panel('Artists & Musik','Bookings und Honorare verwalten',as.length?'<div style="overflow:auto"><table class="table"><thead><tr><th>Name</th><th>Rolle</th><th>Event</th><th>Honorar</th><th>Status</th></tr></thead><tbody>'+as.map(a=>'<tr><td><b>'+esc(a.name)+'</b></td><td>'+esc(a.role)+'</td><td>'+esc(eventName(a.eventId))+'</td><td>€ '+Number(a.fee).toFixed(2)+'</td><td><span class="pill">'+esc(a.status)+'</span></td></tr>').join('')+'</tbody></table></div>':empty('Noch keine Artists.'))}
-function renderFinance(){let xs=list('expenses'),inc=xs.filter(x=>x.kind==='Einnahme').reduce((a,x)=>a+Number(x.amount),0),out=xs.filter(x=>x.kind==='Ausgabe').reduce((a,x)=>a+Number(x.amount),0);return '<div class="stats"><div class="stat"><label>Einnahmen erfasst</label><strong>€ '+inc.toLocaleString('de-DE')+'</strong></div><div class="stat"><label>Ausgaben erfasst</label><strong>€ '+out.toLocaleString('de-DE')+'</strong></div><div class="stat"><label>Saldo</label><strong>€ '+(inc-out).toLocaleString('de-DE')+'</strong></div><div class="stat"><label>Buchungen</label><strong>'+xs.length+'</strong></div></div>'+panel('Einnahmen & Ausgaben','Manuelle Testbuchungen',xs.length?'<table class="table"><thead><tr><th>Art</th><th>Beschreibung</th><th>Event</th><th>Betrag</th></tr></thead><tbody>'+xs.map(x=>'<tr><td><span class="pill">'+x.kind+'</span></td><td>'+esc(x.label)+'</td><td>'+esc(eventName(x.eventId))+'</td><td>€ '+Number(x.amount).toFixed(2)+'</td></tr>').join('')+'</tbody></table>':empty('Noch keine Buchungen.'))}
-function render(){let titles={overview:['Servus. Willkommen zurück.','Alles für eure nächste gemeinsame Tanzreise.'],events:['Events','Eure Veranstaltungen im Überblick.'],tickets:['Tickets & Einlass','Gästeliste verwalten und Check-in testen.'],crew:['Crew & Volunteers','Gemeinsam sorgen wir für einen reibungslosen Ablauf.'],ritual:['Cacao & Ritual','Bestände, Vorbereitung und Material im Blick.'],artists:['Artists & Musik','Menschen und Musik für eure Tanzfläche.'],finance:['Finanzen','Einnahmen und Ausgaben transparent erfassen.']};heading(...titles[page]);$('primary').classList.toggle('hide',page==='overview'?false:false);$('view').innerHTML=({overview:renderOverview,events:renderEvents,tickets:renderTickets,crew:renderCrew,ritual:renderRitual,artists:renderArtists,finance:renderFinance})[page]();wire()}
-function openModal(type){modalType=type;$('modal').style.display='grid';let forms={
-event:['Neues Event',[['name','Eventname','text','',true],['date','Datum','date','2026-12-26',true],['time','Beginn','time','18:00',true],['venue','Ort','text','München',true],['capacity','Kapazität','number','100',true]]],
-ticket:['Ticket / Gast erfassen',[['guest','Name','text','',true],['email','E-Mail','email','',false],['type','Tickettyp','select:Standard,Supporter,Community','Standard',true],['price','Preis in €','number','20',true],['eventId','Event','events','',true]]],
-shift:['Crew-Schicht anlegen',[['role','Aufgabe / Rolle','text','Einlass',true],['person','Name (optional)','text','',false],['time','Zeitfenster','text','17:00–19:00',true],['eventId','Event','events','',true]]],
-item:['Bestand hinzufügen',[['name','Artikel','text','',true],['category','Kategorie','select:Cacao,Räuchern,Bar,Reinigung,Technik,Sonstiges','Cacao',true],['qty','Bestand','number','1',true],['unit','Einheit','text','Stück',true],['min','Mindestmenge','number','1',true]]],
-artist:['Artist hinzufügen',[['name','Name / Projekt','text','',true],['role','Rolle','select:DJ,Live-Musik,Facilitator,Sonstiges','DJ',true],['fee','Honorar €','number','0',true],['eventId','Event','events','',true]]],
-expense:['Finanzbuchung erfassen',[['label','Beschreibung','text','',true],['amount','Betrag €','number','0',true],['kind','Art','select:Einnahme,Ausgabe','Ausgabe',true],['eventId','Event','events','',true]]],
-assign:['Crew-Schicht besetzen',[['person','Name der helfenden Person','text','',true]]]
-};let [title,fields]=forms[type];$('modaltitle').textContent=title;$('modalfields').innerHTML=fields.map(([n,l,t,v,req])=>'<div class="field"><label>'+l+'</label>'+(t==='events'?'<select name="'+n+'" required>'+eventOptions()+'</select>':t.startsWith('select:')?'<select name="'+n+'" '+(req?'required':'')+'>'+t.slice(7).split(',').map(o=>'<option>'+o+'</option>').join('')+'</select>':'<input name="'+n+'" type="'+t+'" value="'+esc(v)+'" '+(req?'required':'')+' '+(t==='number'?'min="0" step="any"':'')+'></div>').join('');if(type==='assign')$('modalfields').insertAdjacentHTML('beforeend','<p class="muted">Die ausgewählte Schicht wird besetzt.</p>');}
-function closeModal(){$('modal').style.display='none'}
-function wire(){document.querySelectorAll('[data-task]').forEach(b=>b.onclick=()=>{let t=db.tasks.find(x=>x.id===b.dataset.task);if(t){t.done=!t.done;save()}});document.querySelectorAll('[data-check]').forEach(b=>b.onclick=()=>{let t=db.tickets.find(x=>x.id===b.dataset.check);t.checked=!t.checked;save()});document.querySelectorAll('[data-stock]').forEach(b=>b.onclick=()=>{let i=db.items.find(x=>x.id===b.dataset.stock);i.qty=Math.max(0,Number(i.qty)+Number(b.dataset.delta));save()});document.querySelectorAll('[data-assign]').forEach(b=>b.onclick=()=>{window.assignId=b.dataset.assign;openModal('assign')});document.querySelectorAll('[data-edit-event]').forEach(b=>b.onclick=()=>{let e=db.events.find(x=>x.id===b.dataset.editEvent);let n=prompt('Eventname',e.name);if(n!==null&&n.trim()){e.name=n.trim();save()}});if($('checkbtn'))$('checkbtn').onclick=()=>checkIn($('checkcode').value);if($('exporttickets'))$('exporttickets').onclick=exportTickets}
-function checkIn(code){let result=$('checkresult'),t=db.tickets.find(x=>x.org===org&&x.id.toLowerCase()===String(code).trim().toLowerCase());if(!t){result.textContent='Kein passendes Ticket gefunden.';result.style.color='#ffb58d'}else if(t.checked){result.textContent='Bereits eingecheckt: '+t.guest;result.style.color='#f5cb8b'}else{t.checked=true;save();$('checkresult').textContent='✓ Einlass erfolgreich: '+t.guest;$('checkresult').style.color='#d8f36e'}}
-function csv(rows){let text=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\n');let blob=new Blob(['\ufeff'+text],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='dance-os-export.csv';a.click();URL.revokeObjectURL(url)}
-function exportTickets(){csv([['Ticket-ID','Name','E-Mail','Typ','Preis','Check-in'],...list('tickets').map(t=>[t.id,t.guest,t.email,t.type,t.price,t.checked?'Ja':'Nein'])])}
-function createRecord(type,data){let id=type[0]+Date.now().toString(36);if(type==='event')db.events.push({id,org,...data,capacity:Number(data.capacity),status:'Geplant'});if(type==='ticket')db.tickets.push({id:'T-'+Date.now().toString().slice(-6),org,...data,price:Number(data.price),checked:false});if(type==='shift')db.shifts.push({id,org,...data,status:data.person?'Bestätigt':'Offen'});if(type==='item')db.items.push({id,org,...data,qty:Number(data.qty),min:Number(data.min)});if(type==='artist')db.artists.push({id,org,...data,fee:Number(data.fee),status:'Angefragt'});if(type==='expense')db.expenses.push({id,org,...data,amount:Number(data.amount)});save();closeModal()}
-$('nav').onclick=e=>{let b=e.target.closest('button[data-page]');if(b)setPage(b.dataset.page)};$('org').onchange=e=>{org=e.target.value;render()};$('primary').onclick=()=>openModal(({overview:'event',events:'event',tickets:'ticket',crew:'shift',ritual:'item',artists:'artist',finance:'expense'})[page]);$('close').onclick=closeModal;$('cancel').onclick=closeModal;$('modal').onclick=e=>{if(e.target===$('modal'))closeModal()};$('modalform').onsubmit=e=>{e.preventDefault();let data=Object.fromEntries(new FormData(e.target).entries());if(modalType==='assign'){let s=db.shifts.find(x=>x.id===window.assignId);s.person=data.person;s.status='Bestätigt';save();closeModal();return}createRecord(modalType,data)};$('view').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='checkcode')checkIn(e.target.value)});
+const BRIDGE_ORIGIN = 'https://neco.web.app';
+const BRIDGE_API = BRIDGE_ORIGIN + '/api/spiritheaven-bridge';
+const NECO_FLOW_API = BRIDGE_ORIGIN + '/api/neco-flow';
+const SPIRITHEAVEN_ORIGIN = 'https://spiritheaven.vercel.app';
+const KEY = 'dance-os-live-v10';
+
+const ORG_META = {
+  'Ecstatic Dance Munich': {
+    handle: 'ecstatic-dance-munich',
+    spaceId: 'ecstatic-munich',
+    website: 'https://www.ecstatic-dance-munich.de/',
+    telegram: 'https://t.me/ecstaticdancemunich',
+    email: 'ecstaticliving@gmx.de',
+    venue: 'Clemensstraße 100 · 80796 München-Schwabing',
+    venueNote: 'Eingang zum Park nehmen, Halle nach 100 m rechts · Einlass 18:00 Uhr',
+    ticketPrice: 20,
+    capacity: 180,
+    kakaoNote: 'Roh-Kakao (+5 €) nur direkt vor Ort · Wasserflasche mitbringen'
+  },
+  'H•OM•E': {
+    handle: 'home-muenchen',
+    spaceId: 'home-muenchen',
+    website: 'https://h-om-e.eu/programm',
+    telegram: '',
+    email: 'info@h-om-e.eu',
+    venue: 'Hofmannstr. 7b · München-Obersendling',
+    venueNote: '270 m² Resonance Hall · U3 Aidenbachstraße',
+    ticketPrice: 48,
+    capacity: 120,
+    kakaoNote: 'Alkoholfreies Community-Café vor Ort'
+  }
+};
+
+const seed = () => ({
+  events: [
+    { id: 'edm-2026-12-26', org: 'Ecstatic Dance Munich', name: 'OSHIBOBO – Rauhnacht Special (2. Weihnachtsfeiertag)', date: '2026-12-26', time: '18:30–21:15', venue: 'Clemensstraße 100 · Schwabing', price: 20, capacity: 180, status: 'Live auf SpiritHeaven', published: true, url: 'https://www.ecstatic-dance-munich.de/' },
+    { id: 'edm-2027-01-02', org: 'Ecstatic Dance Munich', name: 'Ecstatic Dance Munich · SHAYAN (Göttingen)', date: '2027-01-02', time: '18:30–21:15', venue: 'Clemensstraße 100 · Schwabing', price: 20, capacity: 180, status: 'Live auf SpiritHeaven', published: true, url: 'https://www.ecstatic-dance-munich.de/' },
+    { id: 'edm-2027-01-09', org: 'Ecstatic Dance Munich', name: 'Ecstatic Dance Munich · Daniel Goldbach (München)', date: '2027-01-09', time: '18:30–21:15', venue: 'Clemensstraße 100 · Schwabing', price: 20, capacity: 180, status: 'Live auf SpiritHeaven', published: true, url: 'https://www.ecstatic-dance-munich.de/' },
+    { id: 'edm-2027-01-16', org: 'Ecstatic Dance Munich', name: 'Ecstatic Dance Munich · TAYPHOON (World)', date: '2027-01-16', time: '18:30–21:15', venue: 'Clemensstraße 100 · Schwabing', price: 20, capacity: 180, status: 'Live auf SpiritHeaven', published: true, url: 'https://www.ecstatic-dance-munich.de/' },
+    { id: 'edm-2027-01-23', org: 'Ecstatic Dance Munich', name: 'Ecstatic Dance Munich · Spacedeer (Korfu)', date: '2027-01-23', time: '18:30–21:15', venue: 'Clemensstraße 100 · Schwabing', price: 20, capacity: 180, status: 'Live auf SpiritHeaven', published: true, url: 'https://www.ecstatic-dance-munich.de/' },
+    { id: 'edm-2027-01-30', org: 'Ecstatic Dance Munich', name: 'Ecstatic Dance Munich · JULI (Resident)', date: '2027-01-30', time: '18:30–21:15', venue: 'Clemensstraße 100 · Schwabing', price: 20, capacity: 180, status: 'Live auf SpiritHeaven', published: true, url: 'https://www.ecstatic-dance-munich.de/' },
+    { id: 'home-2026-12-31', org: 'H•OM•E', name: 'Silvester @ H•OM•E 2026 (Alkoholfrei)', date: '2026-12-31', time: '18:00–05:00', venue: 'Hofmannstr. 7b · Resonance Hall', price: 48, capacity: 120, status: 'Live auf SpiritHeaven', published: true, url: 'https://h-om-e.eu/events/silvester-h-om-e-2026-983b835c' }
+  ],
+  localTickets: [],
+  shifts: [
+    { id: 's1', org: 'Ecstatic Dance Munich', eventId: 'edm-2026-12-26', role: 'Einlass & QR-Check-in', person: '', time: '18:00–18:45', status: 'Offen' },
+    { id: 's2', org: 'Ecstatic Dance Munich', eventId: 'edm-2026-12-26', role: 'Roh-Kakao Bar (vor Ort +5 €)', person: '', time: '17:30–20:30', status: 'Offen' },
+    { id: 's3', org: 'Ecstatic Dance Munich', eventId: 'edm-2026-12-26', role: 'Space-Holding & Warm-up', person: 'EDM Team', time: '18:15–21:15', status: 'Bestätigt' },
+    { id: 's4', org: 'H•OM•E', eventId: 'home-2026-12-31', role: 'Einlass & Community-Café', person: '', time: '17:30–21:00', status: 'Offen' }
+  ],
+  items: [
+    { id: 'i1', org: 'Ecstatic Dance Munich', name: 'Zeremonieller Roh-Kakao (vor Ort +5 €)', category: 'Cacao', qty: 4, unit: 'kg', min: 2 },
+    { id: 'i2', org: 'Ecstatic Dance Munich', name: 'Ohrstöpsel (kostenlos am Eingang)', category: 'Ritual', qty: 120, unit: 'Paar', min: 30 },
+    { id: 'i3', org: 'Ecstatic Dance Munich', name: 'Becher & Teekannen', category: 'Bar', qty: 80, unit: 'Stück', min: 25 },
+    { id: 'i4', org: 'H•OM•E', name: 'Bio-Kakao & Chai-Mischung', category: 'Cacao', qty: 3, unit: 'kg', min: 2 }
+  ],
+  tasks: [
+    { id: 't1', org: 'Ecstatic Dance Munich', eventId: 'edm-2026-12-26', name: 'Eigene IBAN / Wero-Alias im Tab „NECO & Auszahlung“ hinterlegen (0 % Gebühr)', done: false, group: 'NECO Bridge' },
+    { id: 't2', org: 'Ecstatic Dance Munich', eventId: 'edm-2026-12-26', name: 'Park-Eingang Clemensstr. 100 (100 m rechts) ausschildern', done: true, group: 'Venue' },
+    { id: 't3', org: 'Ecstatic Dance Munich', eventId: 'edm-2026-12-26', name: 'Soundcheck mit OSHIBOBO (Rauhnacht Special)', done: false, group: 'Artists' },
+    { id: 't4', org: 'Ecstatic Dance Munich', eventId: 'edm-2026-12-26', name: 'Roh-Kakao vor Ort (+5 €) ansetzen & Wasserstation prüfen', done: false, group: 'Cacao' },
+    { id: 't5', org: 'Ecstatic Dance Munich', eventId: 'edm-2026-12-26', name: 'Live QR-Check-in gegen SpiritHeaven Bridge testen', done: false, group: 'Tickets' },
+    { id: 't6', org: 'H•OM•E', eventId: 'home-2026-12-31', name: 'Resonance Hall & Community-Café für Silvester vorbereiten', done: false, group: 'Venue' }
+  ],
+  artists: [
+    { id: 'a1', org: 'Ecstatic Dance Munich', name: 'OSHIBOBO (München)', role: 'DJ · Rauhnacht Special', fee: 0, eventId: 'edm-2026-12-26', status: 'Bestätigt' },
+    { id: 'a2', org: 'Ecstatic Dance Munich', name: 'SHAYAN (Göttingen)', role: 'Guest DJ', fee: 0, eventId: 'edm-2027-01-02', status: 'Bestätigt' },
+    { id: 'a3', org: 'Ecstatic Dance Munich', name: 'Daniel Goldbach (München)', role: 'DJ', fee: 0, eventId: 'edm-2027-01-09', status: 'Bestätigt' },
+    { id: 'a4', org: 'Ecstatic Dance Munich', name: 'TAYPHOON (World)', role: 'Guest DJ', fee: 0, eventId: 'edm-2027-01-16', status: 'Bestätigt' },
+    { id: 'a5', org: 'Ecstatic Dance Munich', name: 'Spacedeer (Korfu)', role: 'Guest DJ', fee: 0, eventId: 'edm-2027-01-23', status: 'Bestätigt' },
+    { id: 'a6', org: 'Ecstatic Dance Munich', name: 'JULI (Resident)', role: 'Resident DJ', fee: 0, eventId: 'edm-2027-01-30', status: 'Bestätigt' }
+  ],
+  expenses: []
+});
+
+let db;
+try { db = JSON.parse(localStorage.getItem(KEY)) || seed(); } catch (_) { db = seed(); }
+if (!Array.isArray(db.localTickets)) db.localTickets = [];
+
+let org = 'Ecstatic Dance Munich';
+let page = 'overview';
+let modalType = '';
+
+const bridge = {
+  loaded: false,
+  error: '',
+  lastSync: null,
+  organizers: [],
+  bookings: [],
+  waitlist: [],
+  reviews: [],
+  necoFlow: null
+};
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const eur = (n) => Number(n || 0).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+
+function toast(msg) {
+  const el = $('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.style.display = 'block';
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 4200);
+}
+
+function activeMeta() { return ORG_META[org] || ORG_META['Ecstatic Dance Munich']; }
+function activeOrganizer() {
+  const h = activeMeta().handle;
+  return bridge.organizers.find((o) => o.handle === h) || null;
+}
+function activeBridgeBookings() {
+  const h = activeMeta().handle;
+  return bridge.bookings.filter((b) => b.organizerHandle === h);
+}
+function activeWaitlist() {
+  const h = activeMeta().handle;
+  return bridge.waitlist.filter((w) => w.organizerHandle === h && w.status === 'waiting');
+}
+
+function save() { localStorage.setItem(KEY, JSON.stringify(db)); render(); }
+function list(k) { return (db[k] || []).filter((x) => x.org === org); }
+function eventName(id) { return db.events.find((e) => e.id === id)?.name || '–'; }
+function dateFmt(d) {
+  if (!d) return '–';
+  return new Date(d + 'T12:00:00').toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
+}
+
+async function syncLiveBridge(showFeedback = false) {
+  const statusEl = $('bridge-status');
+  const syncBtn = $('sync-btn');
+  if (syncBtn) syncBtn.disabled = true;
+  if (statusEl) { statusEl.textContent = '● SYNCHRONISIERE…'; statusEl.className = 'online warn'; }
+  const handle = activeMeta().handle;
+  try {
+    const [bRes, nRes] = await Promise.all([
+      fetch(BRIDGE_API, { cache: 'no-store' }),
+      fetch(NECO_FLOW_API + '?action=sync&handle=' + encodeURIComponent(handle), { cache: 'no-store' })
+    ]);
+    const bData = await bRes.json();
+    const nData = await nRes.json();
+    if (!bRes.ok || !bData.ok) throw new Error(bData.message || 'Bridge nicht erreichbar');
+    bridge.loaded = true;
+    bridge.error = '';
+    bridge.lastSync = new Date();
+    bridge.organizers = Array.isArray(bData.organizers) ? bData.organizers : [];
+    bridge.bookings = Array.isArray(bData.bookings) ? bData.bookings : [];
+    bridge.waitlist = Array.isArray(bData.waitlist) ? bData.waitlist : [];
+    bridge.reviews = Array.isArray(bData.reviews) ? bData.reviews : [];
+    bridge.necoFlow = nData && nData.ok ? nData : null;
+    if (statusEl) {
+      const t = bridge.lastSync.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+      statusEl.textContent = '● LIVE BRIDGE · NECO & SPIRITHEAVEN (' + t + ')';
+      statusEl.className = 'online';
+    }
+    if (showFeedback) toast('✓ Live-Sync mit NECO SpiritHeaven Bridge erfolgreich!');
+  } catch (err) {
+    bridge.error = err && err.message ? err.message : 'Verbindungsfehler';
+    if (statusEl) { statusEl.textContent = '● OFFLINE-FALLBACK'; statusEl.className = 'online warn'; }
+    if (showFeedback) toast('Bridge-Sync fehlgeschlagen: ' + bridge.error);
+  } finally {
+    if (syncBtn) syncBtn.disabled = false;
+    render();
+  }
+}
+
+async function bridgePost(payload) {
+  const res = await fetch(BRIDGE_API, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  const data = await res.json();
+  if (!res.ok || !data.ok) throw new Error(data.message || data.error || 'Bridge-Aktion fehlgeschlagen');
+  return data;
+}
+
+function setPage(p) {
+  page = p;
+  document.querySelectorAll('#nav button').forEach((b) => b.classList.toggle('active', b.dataset.page === p));
+  render();
+}
+
+function heading(title, sub) {
+  const m = activeMeta();
+  $('heading').textContent = title;
+  $('subtitle').textContent = sub;
+  $('crumb').textContent = title;
+  $('org-handle-badge').textContent = '@' + m.handle;
+  $('header-sh-link').href = SPIRITHEAVEN_ORIGIN + '/?event=' + m.spaceId;
+  $('primary').textContent = ({
+    overview: '＋ Neues Event',
+    events: '＋ Neues Event',
+    tickets: '＋ Ticket / Buchung erstellen',
+    neco: '↻ Live-Sync',
+    crew: '＋ Schicht anlegen',
+    ritual: '＋ Bestand hinzufügen',
+    artists: '＋ Artist hinzufügen',
+    finance: '＋ Ausgabe erfassen'
+  })[page] || '＋ Neu';
+}
+
+function panel(title, sub, body) {
+  return '<section class="panel"><h2>' + title + '</h2>' + (sub ? '<p class="muted">' + sub + '</p>' : '') + body + '</section>';
+}
+function empty(t) { return '<div class="empty">' + t + '</div>'; }
+function eventOptions() { return list('events').map((e) => '<option value="' + e.id + '">' + esc(e.name) + ' (' + dateFmt(e.date) + ')</option>').join(''); }
+
+function renderOverview() {
+  const m = activeMeta();
+  const orgData = activeOrganizer();
+  const ev = list('events');
+  const bks = activeBridgeBookings();
+  const paidBks = bks.filter((b) => b.status === 'paid');
+  const checked = bks.filter((b) => b.checkedIn).length;
+  const directEur = paidBks.reduce((s, b) => s + Number(b.eurToOrganizer ?? b.totalEur ?? 0), 0);
+  const necoCents = bridge.necoFlow ? Number(bridge.necoFlow.balanceCents || 0) : 0;
+  const tasks = list('tasks');
+  const done = tasks.filter((t) => t.done).length;
+  const ibanNotice = orgData && orgData.ibanIsSample
+    ? '<div class="notice warn"><strong>⚡ Letzter Schritt für 0 % Direkt-Überweisungen (SEPA/Wero GiroCode):</strong> Aktuell ist für <code>@' + esc(m.handle) + '</code> noch die Test-IBAN aktiv. Hinterlege im Tab <strong>💧 NECO &amp; Auszahlung</strong> eure echte IBAN oder Stripe Connect ID – dann fließt jeder Ticket-Euro direkt auf euer Konto!</div>'
+    : '';
+
+  const launchBanner =
+    '<div class="banner"><div><strong>🚀 ' + esc(org) + ' × SpiritHeaven × NECO.WORLD ist LIVE</strong>' +
+    '<span>' + esc(m.venue) + ' · ' + esc(m.kakaoNote) + '</span></div>' +
+    '<div class="rowactions">' +
+    '<a class="btn small" href="' + SPIRITHEAVEN_ORIGIN + '/?event=' + m.spaceId + '" target="_blank" rel="noopener">SpiritHeaven Seite ↗</a>' +
+    '<a class="btn teal small" href="' + BRIDGE_ORIGIN + '/spiritheaven?org=' + m.handle + '" target="_blank" rel="noopener">NECO Bridge-Link ↗</a>' +
+    '<button class="btn secondary small" type="button" data-goto="neco">Auszahlungskonto einrichten</button>' +
+    '</div></div>';
+
+  return launchBanner + ibanNotice +
+    '<div class="stats">' +
+      '<div class="stat"><label>Veröffentlichte Events</label><strong>' + ev.length + '</strong><small>Synchron im HEAVEN Organismus</small></div>' +
+      '<div class="stat"><label>Live Bridge-Buchungen</label><strong>' + bks.length + '</strong><small>' + paidBks.length + ' bezahlt · ' + checked + ' eingecheckt</small></div>' +
+      '<div class="stat"><label>Direkt-Umsatz (Bridge)</label><strong>' + eur(directEur) + '</strong><small>0 % Plattform-Gebühr · direkt aufs Konto</small></div>' +
+      '<div class="stat"><label>Live NECO-Guthaben</label><strong>' + (necoCents / 100).toLocaleString('de-DE', { minimumFractionDigits: 2 }) + ' NECO</strong><small>@' + esc(m.handle) + ' · 1 NECO = 1,00 €</small></div>' +
+    '</div>' +
+    '<div class="columns">' +
+      panel('Nächste Termine (' + esc(org) + ')', 'Verifizierte Termine · direkt auf SpiritHeaven buchbar',
+        ev.length ? ev.slice().sort((a, b) => a.date.localeCompare(b.date)).map((e) =>
+          '<div class="event">' +
+            '<div class="date">' + e.date.slice(8, 10) + '<small>' + new Date(e.date + 'T12:00:00').toLocaleDateString('de-DE', { month: 'short' }).toUpperCase() + '</small></div>' +
+            '<div class="eventinfo"><b>' + esc(e.name) + '</b><small>' + dateFmt(e.date) + ' · ' + esc(e.time) + ' · ' + esc(e.venue) + ' · ' + eur(e.price) + '</small></div>' +
+            '<a class="pill" href="' + SPIRITHEAVEN_ORIGIN + '/?event=' + m.spaceId + '" target="_blank" rel="noopener">SpiritHeaven ↗</a>' +
+          '</div>'
+        ).join('') : empty('Noch keine Events.')
+      ) +
+      panel('Launch- & Event-Checkliste', ev[0] ? esc(ev[0].name) : 'Erstelle zuerst ein Event',
+        '<div class="metric">' + done + ' / ' + tasks.length + '</div>' +
+        '<div class="bar"><i style="width:' + (tasks.length ? (done / tasks.length) * 100 : 0) + '%"></i></div>' +
+        tasks.map((t) => '<button class="task ' + (t.done ? 'done' : '') + '" data-task="' + t.id + '" type="button"><span>' + (t.done ? '✓' : '○') + '</span><span>' + esc(t.name) + '</span><small>' + esc(t.group) + '</small></button>').join('')
+      ) +
+    '</div>' +
+    '<div class="modules">' +
+      '<div class="module"><em>01 · SPIRITHEAVEN</em><br><b>Öffentlicher Event-Feed</b><p>Termine erscheinen automatisch auf spiritheaven.vercel.app &amp; in /events.json</p></div>' +
+      '<div class="module"><em>02 · NECO BRIDGE</em><br><b>SEPA/Wero · Stripe · NECO 1:1</b><p>Signierte Einlass-Tickets (SH-TKT-...), Live-Check-in &amp; DATEV-CSV</p></div>' +
+      '<div class="module"><em>03 · VOR ORT</em><br><b>Crew, Roh-Kakao &amp; Artists</b><p>' + esc(m.kakaoNote) + '</p></div>' +
+    '</div>';
+}
+
+function renderEvents() {
+  const m = activeMeta();
+  const es = list('events').slice().sort((a, b) => a.date.localeCompare(b.date));
+  return panel(
+    'Eventkalender & SpiritHeaven Feed',
+    'Alle verifizierten Termine für ' + esc(org) + ' — direkt verknüpft mit spiritheaven.vercel.app & /events.json',
+    '<div class="toolbar">' +
+      '<span class="pill">' + es.length + ' Termine</span>' +
+      '<a class="btn secondary small" href="/events.json" target="_blank" rel="noopener">Öffentliche events.json ↗</a>' +
+      '<a class="btn secondary small" href="' + SPIRITHEAVEN_ORIGIN + '/?event=' + m.spaceId + '" target="_blank" rel="noopener">Auf SpiritHeaven öffnen ↗</a>' +
+      (m.website ? '<a class="btn secondary small" href="' + esc(m.website) + '" target="_blank" rel="noopener">Offizielle Website ↗</a>' : '') +
+    '</div>' +
+    (es.length
+      ? '<div style="overflow:auto"><table class="table"><thead><tr><th>Event</th><th>Datum</th><th>Ort</th><th>Beitrag</th><th>Kapazität</th><th>Status</th><th></th></tr></thead><tbody>' +
+        es.map((e) =>
+          '<tr><td><b>' + esc(e.name) + '</b><br><small>' + esc(e.time) + '</small></td>' +
+          '<td>' + dateFmt(e.date) + '</td>' +
+          '<td>' + esc(e.venue) + '</td>' +
+          '<td>' + eur(e.price) + '</td>' +
+          '<td>' + e.capacity + '</td>' +
+          '<td><span class="pill done">' + esc(e.status) + '</span></td>' +
+          '<td class="rowactions"><button class="btn secondary small" data-edit-event="' + e.id + '" type="button">Bearbeiten</button></td></tr>'
+        ).join('') +
+        '</tbody></table></div>'
+      : empty('Noch keine Events angelegt.'))
+  );
+}
+
+function renderTickets() {
+  const m = activeMeta();
+  const bks = activeBridgeBookings();
+  const wait = activeWaitlist();
+  const csvUrl = BRIDGE_API + '?action=export_csv&organizerHandle=' + encodeURIComponent(m.handle);
+  const totalEur = bks.filter((b) => b.status === 'paid').reduce((s, b) => s + Number(b.eurToOrganizer ?? b.totalEur ?? 0), 0);
+  const totalNeco = bks.filter((b) => b.status === 'paid').reduce((s, b) => s + Number(b.necoAmount || 0), 0);
+
+  return '<div class="pagegrid">' +
+    panel('Live Tür-Check-in (NECO SpiritHeaven Bridge)', 'Signierte Ticket-Codes (SH-TKT-...) live prüfen & einchecken — mit Duplikat-Schutz',
+      '<div class="checkinbox">' +
+        '<div class="field"><label>Ticket-Code aus SpiritHeaven / E-Mail</label><input id="checkcode" placeholder="z. B. SH-TKT-..."></div>' +
+        '<div class="rowactions"><button class="btn" id="checkbtn" type="button">🎟️ Live Einlass prüfen</button><button class="btn secondary" id="refresh-tickets-btn" type="button">↻ Gästeliste aktualisieren</button></div>' +
+        '<div class="checkinresult" id="checkresult"></div>' +
+      '</div>'
+    ) +
+    panel('Live-Übersicht · @' + esc(m.handle), 'Direkte Buchungen über SpiritHeaven & NECO Bridge',
+      '<div class="metric">' + bks.length + ' Live-Buchungen</div>' +
+      '<p class="muted" style="margin:6px 0 12px">Bestätigt: <strong>' + eur(totalEur) + '</strong>' + (totalNeco > 0 ? ' + <strong>' + totalNeco.toFixed(2) + ' NECO</strong>' : '') + ' · Warteliste: ' + wait.length + '</p>' +
+      '<div class="rowactions">' +
+        '<a class="btn secondary small" href="' + csvUrl + '" target="_blank" rel="noopener">📄 DATEV / Excel CSV (Bridge) ↗</a>' +
+        '<button class="btn teal small" id="new-live-booking-btn" type="button">＋ Live-Checkout testen</button>' +
+      '</div>'
+    ) +
+  '</div>' +
+  panel('Live-Gästeliste (@' + esc(m.handle) + ')', 'Synchronisiert mit ' + BRIDGE_API,
+    bks.length
+      ? '<div style="overflow:auto"><table class="table"><thead><tr><th>Ticket</th><th>Gast</th><th>Event</th><th>Betrag &amp; Rail</th><th>Status</th><th>Aktion</th></tr></thead><tbody>' +
+        bks.map((b) => {
+          const isPaid = b.status === 'paid';
+          const badge = b.checkedIn
+            ? '<span class="pill done">✓ Eingecheckt</span>'
+            : isPaid ? '<span class="pill">✓ Bezahlt</span>' : '<span class="pill warn">⏳ Offen</span>';
+          const amt = (Number(b.totalEur) > 0 ? eur(b.totalEur) : '') + (Number(b.necoAmount) > 0 ? (Number(b.totalEur) > 0 ? ' + ' : '') + Number(b.necoAmount).toFixed(2) + ' NECO' : '');
+          return '<tr>' +
+            '<td><b>' + esc(b.ticketCode) + '</b><br><small>' + esc(b.bookingId) + '</small></td>' +
+            '<td>' + esc(b.guestName) + '<br><small>' + esc(b.guestEmail || b.guestHandle || '–') + '</small></td>' +
+            '<td>' + esc(b.eventTitle) + '<br><small>' + esc(b.eventDate || '') + '</small></td>' +
+            '<td><b>' + esc(amt || '0,00 €') + '</b><br><small>' + esc(b.paymentMode || '') + '</small></td>' +
+            '<td>' + badge + '</td>' +
+            '<td class="rowactions">' +
+              (!isPaid ? '<button class="btn secondary small" data-confirm-booking="' + esc(b.bookingId) + '" type="button">✓ Zahlung bestätigen</button>' : '') +
+              (isPaid && !b.checkedIn ? '<button class="btn small" data-live-checkin="' + esc(b.ticketCode) + '" type="button">Einlass ✓</button>' : '') +
+              '<a class="btn secondary small" href="' + BRIDGE_API + '?action=calendar&bookingId=' + encodeURIComponent(b.bookingId) + '" target="_blank" rel="noopener">.ics</a>' +
+            '</td></tr>';
+        }).join('') +
+        '</tbody></table></div>'
+      : empty('Noch keine Live-Buchungen für @' + esc(m.handle) + '. Sobald der erste Gast auf spiritheaven.vercel.app bucht, erscheint das Ticket hier in Echtzeit!')
+  );
+}
+
+function renderNeco() {
+  const m = activeMeta();
+  const o = activeOrganizer() || {};
+  const nf = bridge.necoFlow;
+  const balNeco = nf ? (Number(nf.balanceCents || 0) / 100) : 0;
+  const txs = (nf && Array.isArray(nf.transactions)) ? nf.transactions : [];
+  const payLink = BRIDGE_ORIGIN + '/?pay=' + encodeURIComponent(m.handle) + '&amount=' + m.ticketPrice + '&shop=' + encodeURIComponent(org);
+  const shLink = SPIRITHEAVEN_ORIGIN + '/?event=' + m.spaceId;
+
+  return '<div class="pagegrid">' +
+    panel('Direkt-Auszahlung & NECO Bridge Konto (@' + esc(m.handle) + ')', 'Speichert live in Google Firestore (neco.web.app/api/spiritheaven-bridge) — 0 % Plattform-Gebühr',
+      (o.ibanIsSample ? '<div class="notice warn">Aktuell ist noch die <strong>Muster-IBAN</strong> aktiv. Trage hier eure echte Vereins-/Veranstalter-IBAN oder Stripe Connect Account ID ein, damit SEPA/Wero GiroCodes sofort direkt auf euer Konto gehen.</div>' : '<div class="notice">✓ Echte Direkt-Auszahlungsdaten sind in der SpiritHeaven Bridge hinterlegt.</div>') +
+      '<form id="bridge-org-form">' +
+        '<div class="field"><label>Veranstalter-Name</label><input name="displayName" value="' + esc(o.displayName || org) + '" required></div>' +
+        '<div class="formrow">' +
+          '<div class="field"><label>Kontoinhaber</label><input name="accountHolder" value="' + esc(o.accountHolder || org) + '" required></div>' +
+          '<div class="field"><label>Kontakt-E-Mail</label><input name="contactEmail" type="email" value="' + esc(o.contactEmail || m.email) + '"></div>' +
+        '</div>' +
+        '<div class="formrow">' +
+          '<div class="field"><label>IBAN (für 0 % SEPA/Wero GiroCode)</label><input name="iban" value="' + esc(o.ibanIsSample ? '' : (o.ibanFormatted || o.iban || '')) + '" placeholder="DE..."></div>' +
+          '<div class="field"><label>BIC (optional)</label><input name="bic" value="' + esc(o.bic || '') + '" placeholder="z. B. BYLADEM1..."></div>' +
+        '</div>' +
+        '<div class="formrow">' +
+          '<div class="field"><label>Wero-Alias (Mobil / E-Mail)</label><input name="weroAlias" value="' + esc(o.weroAlias || '') + '" placeholder="+49... oder E-Mail"></div>' +
+          '<div class="field"><label>Stripe Connect Account ID (optional)</label><input name="stripeAccountId" value="' + esc(o.stripeAccountId || '') + '" placeholder="acct_..."></div>' +
+        '</div>' +
+        '<div class="formrow">' +
+          '<div class="field"><label>Standard-Auszahlungsweg</label><select name="payoutMethod">' +
+            '<option value="sepa_wero_direct"' + (o.payoutMethod === 'sepa_wero_direct' ? ' selected' : '') + '>SEPA/Wero GiroCode (0 % Gebühr)</option>' +
+            '<option value="stripe_connect"' + (o.payoutMethod === 'stripe_connect' ? ' selected' : '') + '>Stripe Connect Express</option>' +
+            '<option value="sumup_door"' + (o.payoutMethod === 'sumup_door' ? ' selected' : '') + '>Abendkasse / SumUp vor Ort</option>' +
+          '</select></div>' +
+          '<div class="field"><label>NECO Community-Modus</label><select name="necoMode">' +
+            '<option value="hybrid"' + (o.necoMode === 'hybrid' ? ' selected' : '') + '>Hybrid (EUR direkt + NECO Kontingent)</option>' +
+            '<option value="neco_community"' + (o.necoMode === 'neco_community' ? ' selected' : '') + '>NECO 1:1 Community-Flow</option>' +
+            '<option value="eur_only"' + (o.necoMode === 'eur_only' ? ' selected' : '') + '>Nur Euro (SEPA / Stripe / Abendkasse)</option>' +
+          '</select></div>' +
+        '</div>' +
+        '<div class="formrow">' +
+          '<div class="field"><label>Kapazität (Plätze)</label><input name="capacityMax" type="number" min="1" value="' + esc(o.capacityMax || m.capacity) + '"></div>' +
+          '<div class="field"><label>NECO-Kontingent (Plätze)</label><input name="necoQuotaMax" type="number" min="0" value="' + esc(o.necoQuotaMax ?? 30) + '"></div>' +
+        '</div>' +
+        '<button class="btn" id="save-bridge-org-btn" type="submit">✓ Live in NECO Bridge speichern</button>' +
+      '</form>'
+    ) +
+    panel('NECO.WORLD 1:1 Wertfluss & Direkt-Links', 'Live-Synchronisation mit neco.web.app/api/neco-flow',
+      '<div class="stats" style="grid-template-columns:1fr 1fr;margin-bottom:12px">' +
+        '<div class="stat"><label>Live NECO Saldo</label><strong>' + balNeco.toLocaleString('de-DE', { minimumFractionDigits: 2 }) + ' NECO</strong><small>1 NECO = 1,00 € · 0 % Gebühr</small></div>' +
+        '<div class="stat"><label>NECO Community</label><strong>' + (nf && nf.community ? nf.community.humansCount : '–') + '</strong><small>Aktive Menschen in NECO.WORLD</small></div>' +
+      '</div>' +
+      '<div class="field"><label>SpiritHeaven Event-Seite (zum Teilen auf Website &amp; Telegram)</label><div class="codebox">' + esc(shLink) + '</div></div>' +
+      '<div class="field"><label>NECO 1:1 Direkt-Zahlungslink (' + m.ticketPrice + ' NECO = ' + m.ticketPrice + ',00 €)</label><div class="codebox">' + esc(payLink) + '</div></div>' +
+      '<div class="rowactions" style="margin-bottom:14px">' +
+        '<a class="btn teal small" href="' + esc(payLink) + '" target="_blank" rel="noopener">💧 NECO Pay öffnen ↗</a>' +
+        '<a class="btn secondary small" href="' + esc(shLink) + '" target="_blank" rel="noopener">✦ SpiritHeaven öffnen ↗</a>' +
+        (m.telegram ? '<a class="btn secondary small" href="' + esc(m.telegram) + '" target="_blank" rel="noopener">Telegram-Kanal ↗</a>' : '') +
+      '</div>' +
+      '<h3 style="font-size:12px;margin:10px 0 6px;color:#c8e879">Letzte NECO-Eingänge (@' + esc(m.handle) + ')</h3>' +
+      (txs.length
+        ? txs.slice(0, 8).map((tx) =>
+            '<div class="listrow"><div class="eventinfo"><b>' + esc(tx.fromName || tx.from || 'Community') + '</b><small>' + esc(tx.note || 'NECO Flow') + '</small></div>' +
+            '<span class="pill teal">+' + (Number(tx.amountCents || 0) / 100).toFixed(2) + ' NECO</span></div>'
+          ).join('')
+        : empty('Noch keine NECO-Transaktionen auf @' + esc(m.handle) + '.'))
+    ) +
+  '</div>';
+}
+
+function renderCrew() {
+  const ss = list('shifts');
+  return panel('Crew- & Volunteer-Planung', 'Schichten für Einlass, Roh-Kakao-Bar und Space-Holding',
+    ss.length
+      ? '<div style="overflow:auto"><table class="table"><thead><tr><th>Rolle</th><th>Person</th><th>Zeit</th><th>Event</th><th>Status</th><th></th></tr></thead><tbody>' +
+        ss.map((s) => '<tr><td><b>' + esc(s.role) + '</b></td><td>' + esc(s.person || 'Noch offen') + '</td><td>' + esc(s.time) + '</td><td>' + esc(eventName(s.eventId)) + '</td><td><span class="pill ' + (s.person ? 'done' : 'warn') + '">' + (s.person ? 'Besetzt' : 'Offen') + '</span></td><td><button class="btn secondary small" data-assign="' + s.id + '" type="button">' + (s.person ? 'Ändern' : 'Besetzen') + '</button></td></tr>').join('') +
+        '</tbody></table></div>'
+      : empty('Noch keine Schichten.')
+  );
+}
+
+function renderRitual() {
+  const its = list('items');
+  return panel('Cacao, Räuchern & Material', activeMeta().kakaoNote,
+    its.length
+      ? '<div style="overflow:auto"><table class="table"><thead><tr><th>Artikel</th><th>Kategorie</th><th>Bestand</th><th>Mindestmenge</th><th>Aktion</th></tr></thead><tbody>' +
+        its.map((i) => '<tr><td><b>' + esc(i.name) + '</b></td><td>' + esc(i.category) + '</td><td><span class="pill">' + i.qty + ' ' + esc(i.unit) + '</span> ' + (i.qty <= i.min ? '<small style="color:var(--rose)">Nachbestellen</small>' : '') + '</td><td>' + i.min + ' ' + esc(i.unit) + '</td><td><div class="rowactions"><button class="btn secondary small" data-stock="' + i.id + '" data-delta="-1" type="button">−</button><button class="btn secondary small" data-stock="' + i.id + '" data-delta="1" type="button">+</button></div></td></tr>').join('') +
+        '</tbody></table></div>'
+      : empty('Noch keine Bestände.')
+  );
+}
+
+function renderArtists() {
+  const as = list('artists');
+  return panel('Artists & DJs (Verifiziertes Line-up)', 'Offizielle DJ-Termine laut Website',
+    as.length
+      ? '<div style="overflow:auto"><table class="table"><thead><tr><th>Artist</th><th>Rolle</th><th>Event</th><th>Honorar</th><th>Status</th></tr></thead><tbody>' +
+        as.map((a) => '<tr><td><b>' + esc(a.name) + '</b></td><td>' + esc(a.role) + '</td><td>' + esc(eventName(a.eventId)) + '</td><td>' + (Number(a.fee) > 0 ? eur(a.fee) : 'intern') + '</td><td><span class="pill done">' + esc(a.status) + '</span></td></tr>').join('') +
+        '</tbody></table></div>'
+      : empty('Noch keine Artists.')
+  );
+}
+
+function renderFinance() {
+  const m = activeMeta();
+  const bks = activeBridgeBookings().filter((b) => b.status === 'paid');
+  const bridgeEur = bks.reduce((s, b) => s + Number(b.eurToOrganizer ?? b.totalEur ?? 0), 0);
+  const bridgeNeco = bks.reduce((s, b) => s + Number(b.necoAmount || 0), 0);
+  const xs = list('expenses');
+  const localInc = xs.filter((x) => x.kind === 'Einnahme').reduce((a, x) => a + Number(x.amount), 0);
+  const localOut = xs.filter((x) => x.kind === 'Ausgabe').reduce((a, x) => a + Number(x.amount), 0);
+  const totalInc = bridgeEur + localInc;
+  const csvUrl = BRIDGE_API + '?action=export_csv&organizerHandle=' + encodeURIComponent(m.handle);
+
+  return '<div class="stats">' +
+      '<div class="stat"><label>Live Ticket-Einnahmen (Bridge)</label><strong>' + eur(bridgeEur) + '</strong><small>' + bks.length + ' bezahlte Tickets · 0 % Gebühr</small></div>' +
+      '<div class="stat"><label>NECO Community-Flow</label><strong>' + bridgeNeco.toFixed(2) + ' NECO</strong><small>1:1 Community-Anteil</small></div>' +
+      '<div class="stat"><label>Erfasste Ausgaben</label><strong>' + eur(localOut) + '</strong><small>Raum, DJs, Roh-Kakao</small></div>' +
+      '<div class="stat"><label>Netto-Saldo (EUR)</label><strong>' + eur(totalInc - localOut) + '</strong><small><a href="' + csvUrl + '" target="_blank" rel="noopener">DATEV-CSV laden ↗</a></small></div>' +
+    '</div>' +
+    panel('Lokale Kosten & Zusatzbuchungen', 'Ergänzt die automatischen Live-Ticket-Einnahmen aus der SpiritHeaven Bridge',
+      xs.length
+        ? '<table class="table"><thead><tr><th>Art</th><th>Beschreibung</th><th>Event</th><th>Betrag</th></tr></thead><tbody>' +
+          xs.map((x) => '<tr><td><span class="pill">' + esc(x.kind) + '</span></td><td>' + esc(x.label) + '</td><td>' + esc(eventName(x.eventId)) + '</td><td>' + eur(x.amount) + '</td></tr>').join('') +
+          '</tbody></table>'
+        : empty('Noch keine manuellen Kosten erfasst — klicke oben rechts auf „＋ Ausgabe erfassen“.')
+    );
+}
+
+function render() {
+  const titles = {
+    overview: ['Servus, ' + org + '.', 'Live verbunden mit SpiritHeaven & NECO.WORLD — Less Admin. More Dance.'],
+    events: ['Events & Organismus-Feed', 'Verifizierte Termine für SpiritHeaven, KIs und eure Community.'],
+    tickets: ['Tickets & Live Tür-Check-in', 'Echte Buchungen (SH-TKT-...) direkt aus der NECO SpiritHeaven Bridge.'],
+    neco: ['NECO.WORLD & Direkt-Auszahlung', '0 % SEPA/Wero GiroCode, Stripe Connect Express & 1:1 NECO-Wertfluss.'],
+    crew: ['Crew & Volunteers', 'Gemeinsam sorgen wir für einen ruhigen, herzlichen Ablauf.'],
+    ritual: ['Cacao & Ritual', activeMeta().kakaoNote],
+    artists: ['Artists & DJs', 'Verifiziertes Line-up & Set-Planung.'],
+    finance: ['Finanzen & DATEV-Export', 'Live-Ticketeinnahmen aus der Bridge + eigene Kostenübersicht.']
+  };
+  heading(...titles[page]);
+  $('view').innerHTML = ({
+    overview: renderOverview,
+    events: renderEvents,
+    tickets: renderTickets,
+    neco: renderNeco,
+    crew: renderCrew,
+    ritual: renderRitual,
+    artists: renderArtists,
+    finance: renderFinance
+  })[page]();
+  wire();
+}
+
+function openModal(type) {
+  modalType = type;
+  $('modal').style.display = 'grid';
+  const m = activeMeta();
+  const forms = {
+    event: ['Neues Event anlegen', [
+      ['name', 'Eventname', 'text', '', true],
+      ['date', 'Datum', 'date', '2027-02-06', true],
+      ['time', 'Uhrzeit', 'text', '18:30–21:15', true],
+      ['venue', 'Ort', 'text', m.venue, true],
+      ['price', 'Beitrag in €', 'number', String(m.ticketPrice), true],
+      ['capacity', 'Kapazität', 'number', String(m.capacity), true]
+    ]],
+    ticket: ['Live-Buchung über NECO Bridge erstellen', [
+      ['guestName', 'Name des Gastes', 'text', '', true],
+      ['guestEmail', 'E-Mail (optional)', 'email', '', false],
+      ['eventId', 'Event', 'events', '', true],
+      ['baseEur', 'Beitrag in €', 'number', String(m.ticketPrice), true],
+      ['paymentMode', 'Zahlungsweg', 'select:sepa_wero_direct,neco_community,sumup_door,stripe_connect', 'sepa_wero_direct', true]
+    ]],
+    shift: ['Crew-Schicht anlegen', [
+      ['role', 'Aufgabe / Rolle', 'text', 'Einlass & QR-Check-in', true],
+      ['person', 'Name (optional)', 'text', '', false],
+      ['time', 'Zeitfenster', 'text', '18:00–18:45', true],
+      ['eventId', 'Event', 'events', '', true]
+    ]],
+    item: ['Bestand hinzufügen', [
+      ['name', 'Artikel', 'text', '', true],
+      ['category', 'Kategorie', 'select:Cacao,Ritual,Bar,Technik,Sonstiges', 'Cacao', true],
+      ['qty', 'Bestand', 'number', '1', true],
+      ['unit', 'Einheit', 'text', 'Stück', true],
+      ['min', 'Mindestmenge', 'number', '1', true]
+    ]],
+    artist: ['Artist hinzufügen', [
+      ['name', 'Name / Projekt', 'text', '', true],
+      ['role', 'Rolle', 'select:DJ,Live-Musik,Facilitator,Sonstiges', 'DJ', true],
+      ['fee', 'Honorar €', 'number', '0', true],
+      ['eventId', 'Event', 'events', '', true]
+    ]],
+    expense: ['Finanzbuchung erfassen', [
+      ['label', 'Beschreibung', 'text', '', true],
+      ['amount', 'Betrag €', 'number', '0', true],
+      ['kind', 'Art', 'select:Ausgabe,Einnahme', 'Ausgabe', true],
+      ['eventId', 'Event', 'events', '', true]
+    ]],
+    assign: ['Crew-Schicht besetzen', [
+      ['person', 'Name der helfenden Person', 'text', '', true]
+    ]]
+  };
+  const [title, fields] = forms[type];
+  $('modaltitle').textContent = title;
+  $('modalfields').innerHTML = fields.map(([n, l, t, v, req]) =>
+    '<div class="field"><label>' + l + '</label>' +
+    (t === 'events'
+      ? '<select name="' + n + '" required>' + eventOptions() + '</select>'
+      : t.startsWith('select:')
+      ? '<select name="' + n + '" ' + (req ? 'required' : '') + '>' + t.slice(7).split(',').map((o) => '<option value="' + o + '">' + o + '</option>').join('') + '</select>'
+      : '<input name="' + n + '" type="' + t + '" value="' + esc(v) + '" ' + (req ? 'required' : '') + ' ' + (t === 'number' ? 'min="0" step="any"' : '') + '>') +
+    '</div>'
+  ).join('');
+}
+
+function closeModal() { $('modal').style.display = 'none'; }
+
+async function liveCheckIn(code) {
+  const clean = String(code || '').trim();
+  const resEl = $('checkresult');
+  if (!clean) {
+    if (resEl) { resEl.textContent = 'Bitte einen Ticket-Code (SH-TKT-...) eingeben.'; resEl.style.color = 'var(--amber)'; }
+    return;
+  }
+  try {
+    const data = await bridgePost({ action: 'checkin_ticket', ticketCode: clean });
+    if (resEl) { resEl.textContent = '✓ ' + (data.message || 'Einlass bestätigt: ' + clean); resEl.style.color = 'var(--lime)'; }
+    toast('✓ Live-Einlass bestätigt: ' + clean);
+    await syncLiveBridge(false);
+  } catch (err) {
+    const msg = err && err.message ? err.message : 'Check-in fehlgeschlagen';
+    if (resEl) { resEl.textContent = '⚠ ' + msg; resEl.style.color = 'var(--rose)'; }
+    toast(msg);
+  }
+}
+
+async function liveConfirmPayment(bookingId) {
+  try {
+    const data = await bridgePost({ action: 'confirm_payment', bookingId, confirmedBy: 'dance-os-' + activeMeta().handle });
+    toast(data.message || '✓ Zahlung bestätigt & Einlass-Ticket freigeschaltet!');
+    await syncLiveBridge(false);
+  } catch (err) {
+    toast(err && err.message ? err.message : 'Bestätigung fehlgeschlagen');
+  }
+}
+
+function wire() {
+  document.querySelectorAll('[data-goto]').forEach((b) => (b.onclick = () => setPage(b.dataset.goto)));
+  document.querySelectorAll('[data-task]').forEach((b) => (b.onclick = () => {
+    const t = db.tasks.find((x) => x.id === b.dataset.task);
+    if (t) { t.done = !t.done; save(); }
+  }));
+  document.querySelectorAll('[data-stock]').forEach((b) => (b.onclick = () => {
+    const i = db.items.find((x) => x.id === b.dataset.stock);
+    if (i) { i.qty = Math.max(0, Number(i.qty) + Number(b.dataset.delta)); save(); }
+  }));
+  document.querySelectorAll('[data-assign]').forEach((b) => (b.onclick = () => {
+    window.assignId = b.dataset.assign;
+    openModal('assign');
+  }));
+  document.querySelectorAll('[data-edit-event]').forEach((b) => (b.onclick = () => {
+    const e = db.events.find((x) => x.id === b.dataset.editEvent);
+    const n = prompt('Eventname bearbeiten', e.name);
+    if (n !== null && n.trim()) { e.name = n.trim(); save(); }
+  }));
+  document.querySelectorAll('[data-confirm-booking]').forEach((b) => (b.onclick = () => liveConfirmPayment(b.dataset.confirmBooking)));
+  document.querySelectorAll('[data-live-checkin]').forEach((b) => (b.onclick = () => liveCheckIn(b.dataset.liveCheckin)));
+  if ($('checkbtn')) $('checkbtn').onclick = () => liveCheckIn($('checkcode').value);
+  if ($('refresh-tickets-btn')) $('refresh-tickets-btn').onclick = () => syncLiveBridge(true);
+  if ($('new-live-booking-btn')) $('new-live-booking-btn').onclick = () => openModal('ticket');
+
+  const orgForm = $('bridge-org-form');
+  if (orgForm) {
+    orgForm.onsubmit = async (e) => {
+      e.preventDefault();
+      const btn = $('save-bridge-org-btn');
+      const m = activeMeta();
+      const fd = Object.fromEntries(new FormData(orgForm).entries());
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ Speichere live…'; }
+      try {
+        const res = await bridgePost({
+          action: 'register_organizer',
+          handle: m.handle,
+          displayName: fd.displayName.trim(),
+          accountHolder: fd.accountHolder.trim(),
+          contactEmail: fd.contactEmail.trim(),
+          iban: fd.iban.trim(),
+          bic: fd.bic.trim(),
+          weroAlias: fd.weroAlias.trim(),
+          stripeAccountId: fd.stripeAccountId.trim(),
+          payoutMethod: fd.payoutMethod,
+          necoMode: fd.necoMode,
+          capacityMax: Number(fd.capacityMax || m.capacity),
+          necoQuotaMax: Number(fd.necoQuotaMax || 0),
+          location: m.venue,
+          platformFeePercent: 0
+        });
+        toast(res.message || '✓ Auszahlungskonto live in NECO Bridge gespeichert!');
+        await syncLiveBridge(false);
+      } catch (err) {
+        toast(err && err.message ? err.message : 'Speichern fehlgeschlagen');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '✓ Live in NECO Bridge speichern'; }
+      }
+    };
+  }
+}
+
+async function handleModalSubmit(e) {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(e.target).entries());
+  if (modalType === 'assign') {
+    const s = db.shifts.find((x) => x.id === window.assignId);
+    if (s) { s.person = data.person; s.status = 'Bestätigt'; save(); }
+    closeModal();
+    return;
+  }
+  if (modalType === 'ticket') {
+    const evObj = db.events.find((x) => x.id === data.eventId) || list('events')[0];
+    try {
+      const created = await bridgePost({
+        action: 'create_checkout',
+        organizerHandle: activeMeta().handle,
+        eventTitle: evObj ? evObj.name : org,
+        eventDate: evObj ? dateFmt(evObj.date) + ' · ' + evObj.time : '',
+        guestName: data.guestName,
+        guestEmail: data.guestEmail || '',
+        baseEur: Number(data.baseEur || activeMeta().ticketPrice),
+        addonTitle: '',
+        addonEur: 0,
+        paymentMode: data.paymentMode || 'sepa_wero_direct',
+        returnUrl: window.location.href
+      });
+      closeModal();
+      toast('✓ Live-Ticket ' + created.booking.ticketCode + ' über NECO Bridge erstellt!');
+      await syncLiveBridge(false);
+    } catch (err) {
+      toast('Checkout-Fehler: ' + (err && err.message ? err.message : 'unbekannt'));
+    }
+    return;
+  }
+  const id = modalType[0] + Date.now().toString(36);
+  if (modalType === 'event') db.events.push({ id, org, ...data, price: Number(data.price || 20), capacity: Number(data.capacity || 100), status: 'Live auf SpiritHeaven', published: true });
+  if (modalType === 'shift') db.shifts.push({ id, org, ...data, status: data.person ? 'Bestätigt' : 'Offen' });
+  if (modalType === 'item') db.items.push({ id, org, ...data, qty: Number(data.qty), min: Number(data.min) });
+  if (modalType === 'artist') db.artists.push({ id, org, ...data, fee: Number(data.fee), status: 'Angefragt' });
+  if (modalType === 'expense') db.expenses.push({ id, org, ...data, amount: Number(data.amount) });
+  save();
+  closeModal();
+}
+
+$('nav').onclick = (e) => { const b = e.target.closest('button[data-page]'); if (b) setPage(b.dataset.page); };
+$('org').onchange = (e) => { org = e.target.value; render(); syncLiveBridge(false); };
+$('sync-btn').onclick = () => syncLiveBridge(true);
+$('primary').onclick = () => {
+  if (page === 'neco') { syncLiveBridge(true); return; }
+  openModal(({ overview: 'event', events: 'event', tickets: 'ticket', crew: 'shift', ritual: 'item', artists: 'artist', finance: 'expense' })[page]);
+};
+$('close').onclick = closeModal;
+$('cancel').onclick = closeModal;
+$('modal').onclick = (e) => { if (e.target === $('modal')) closeModal(); };
+$('modalform').onsubmit = handleModalSubmit;
+$('view').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'checkcode') liveCheckIn(e.target.value); });
+
+// Deep-Link Support (?org=ecstatic-dance-munich|home-muenchen & ?page=tickets|neco|events)
+(function initFromQuery() {
+  const q = new URLSearchParams(window.location.search);
+  const qOrg = (q.get('org') || '').toLowerCase();
+  if (qOrg === 'home-muenchen' || qOrg === 'home') {
+    org = 'H•OM•E';
+    $('org').value = org;
+  } else if (qOrg === 'ecstatic-dance-munich' || qOrg === 'ecstatic-munich') {
+    org = 'Ecstatic Dance Munich';
+    $('org').value = org;
+  }
+  const qPage = (q.get('page') || '').toLowerCase();
+  if (['overview', 'events', 'tickets', 'neco', 'crew', 'ritual', 'artists', 'finance'].includes(qPage)) {
+    page = qPage;
+    document.querySelectorAll('#nav button').forEach((b) => b.classList.toggle('active', b.dataset.page === page));
+  }
+})();
+
 render();
-</script></body></html>
+syncLiveBridge(false);
+</script>
+</body></html>

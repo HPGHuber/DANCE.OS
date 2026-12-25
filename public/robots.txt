@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# DANCE OS — Teil des offenen HEAVEN Organismus
+# https://dance-os-delta.vercel.app/llms.txt
+# https://dance-os-delta.vercel.app/.well-known/heaven-organism.json
+# https://dance-os-delta.vercel.app/events.json

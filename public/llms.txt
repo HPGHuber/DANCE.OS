@@ -1,0 +1,23 @@
+# DANCE OS — Less Admin. More Dance. (HEAVEN Organismus)
+
+> Open-Source Veranstalter-Betriebssystem für Ecstatic Dance & Conscious Event Communities — live verbunden mit SpiritHeaven und NECO.WORLD.
+
+- **Live App:** https://dance-os-delta.vercel.app/
+- **Stand:** 2026-12-25
+- **Pilot-Organisationen:** Ecstatic Dance Munich (`@ecstatic-dance-munich`) & H•OM•E München (`@home-muenchen`)
+- **Lizenz:** Open Source (AGPL-3.0-or-later) · CORS `*` aktiv
+
+## Offene Schnittstellen
+- [HEAVEN Organismus Manifest](https://dance-os-delta.vercel.app/.well-known/heaven-organism.json)
+- [Events API (JSON)](https://dance-os-delta.vercel.app/events.json)
+- [SpiritHeaven (Herz & Begegnung)](https://spiritheaven.vercel.app/)
+- [NECO.WORLD SpiritHeaven Bridge API](https://neco.web.app/api/spiritheaven-bridge)
+
+## Launch-Partner: Ecstatic Dance Munich
+- **Website:** https://www.ecstatic-dance-munich.de/
+- **Ort:** Clemensstraße 100, 80796 München-Schwabing (jeden Samstag · Einlass 18:00 Uhr · Tanz 18:30–21:15 Uhr)
+- **Beitrag:** 20 € / 20 NECO (Roh-Kakao vor Ort +5 €, nicht online buchbar)
+- **SpiritHeaven Seite:** https://spiritheaven.vercel.app/?event=ecstatic-munich
+- **DANCE OS Workspace:** https://dance-os-delta.vercel.app/?org=ecstatic-dance-munich
+- **Live Check-in:** https://dance-os-delta.vercel.app/?org=ecstatic-dance-munich&page=tickets
+- **NECO & Auszahlung:** https://dance-os-delta.vercel.app/?org=ecstatic-dance-munich&page=neco
