@@ -3,7 +3,7 @@
 > Open-Source Veranstalter-Betriebssystem für Ecstatic Dance & Conscious Event Communities — live verbunden mit SpiritHeaven und NECO.WORLD.
 
 - **Live App:** https://dance-os-delta.vercel.app/
-- **Stand:** 2026-12-25
+- **Stand:** 2026-12-26
 - **Pilot-Organisationen:** Ecstatic Dance Munich (`@ecstatic-dance-munich`) & H•OM•E München (`@home-muenchen`)
 - **Lizenz:** Open Source (AGPL-3.0-or-later) · CORS `*` aktiv
 
