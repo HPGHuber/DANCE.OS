@@ -160,6 +160,58 @@ rules_version = '2';
 //   - updatedBy: string (required, uid == request.auth.uid)
 //   - updatedAt: timestamp (required)
 //
+// Collection: organizations/{orgId}/rooms/{roomId}
+//   Public non-sensitive room catalog ONLY (NO PII).
+//   - orgId: string (required, immutable, == orgId)
+//   - name: string (required, 1..120)
+//   - areaSqm: number (required, 0..50000)
+//   - capacity: number (required, 1..50000)
+//   - amenities: string (optional, max 400)
+//   - hourlyRateEur: number (required, 0..10000)
+//   - eveningRateEur: number (required, 0..50000)
+//   - weekendRateEur: number (required, 0..50000)
+//   - status: enum ['Verfügbar', 'Wartung', 'Gesperrt']
+//   - updatedBy: string (required, uid == request.auth.uid)
+//   - updatedAt: timestamp (required)
+//
+// Collection: organizations/{orgId}/tenants/{tenantId}
+//   Strictly private to crew_lead+ (contains PII & billing terms).
+//   - orgId: string (required, immutable, == orgId)
+//   - name: string (required, 1..140)
+//   - contactName: string (required, max 120)
+//   - contactEmail: string (optional, empty or valid email, max 200)
+//   - phone: string (optional, max 60)
+//   - linkedOrgHandle: string (optional, max 80)
+//   - billingModel: enum ['Pauschale', 'Umsatzbeteiligung', 'Stundensatz', 'Kooperation']
+//   - defaultRateEur: number (required, 0..50000)
+//   - keyAccess: enum ['Eigen-Schlüssel', 'Übergabe', 'Code']
+//   - status: enum ['Stammmieter', 'Gastmieter', 'Anfrage', 'Pausiert']
+//   - notes: string (optional, max 600)
+//   - updatedBy: string (required, uid == request.auth.uid)
+//   - updatedAt: timestamp (required)
+//
+// Collection: organizations/{orgId}/roomBookings/{bookingId}
+//   Strictly private to org members; crew_lead may update keyHandover & cleaningDone only.
+//   - orgId: string (required, immutable, == orgId)
+//   - roomId: string (required, 1..100)
+//   - roomName: string (required, 1..120)
+//   - tenantId: string (optional, max 100)
+//   - tenantName: string (required, 1..140)
+//   - eventTitle: string (required, 1..180)
+//   - date: string (required, YYYY-MM-DD)
+//   - startTime: string (required, HH:MM)
+//   - endTime: string (required, HH:MM)
+//   - setupNotes: string (optional, max 400)
+//   - rentEur: number (required, 0..100000)
+//   - rentNeco: number (required, 0..100000)
+//   - depositEur: number (required, 0..50000)
+//   - status: enum ['Anfrage', 'Reserviert', 'Bestätigt', 'Abgerechnet', 'Storniert']
+//   - paymentStatus: enum ['Offen', 'Angezahlt', 'Bezahlt']
+//   - keyHandover: enum ['Offen', 'Übergeben', 'Zurück']
+//   - cleaningDone: bool (required)
+//   - updatedBy: string (required, uid == request.auth.uid)
+//   - updatedAt: timestamp (required)
+//
 // Collection: organizations/{orgId}/auditLogs/{logId}
 //   Strictly append-only (no update, no delete).
 //   - orgId: string (required, == orgId)
@@ -349,6 +401,12 @@ service cloud.firestore {
     function isOptionalYmdDate(data, field) {
       return !(field in data)
         || (data[field] is string && (data[field] == '' || isValidYmdDate(data[field])));
+    }
+
+    function isValidHmTime(val) {
+      return val is string
+        && val.size() == 5
+        && val.matches("^([01][0-9]|2[0-3]):[0-5][0-9]$");
     }
 
     // ===============================================================
@@ -606,6 +664,92 @@ service cloud.firestore {
         && isOptionalYmdDate(data, 'dueDate')
         && isOptionalString(data, 'reference', 160)
         && isOptionalString(data, 'notes', 600)
+        && isStringRange(data.updatedBy, 1, 128)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidRoom(data, orgId) {
+      // Public room directory metadata ONLY; strictly excludes any PII
+      return hasOnlyAllowedFields([
+          'orgId', 'name', 'areaSqm', 'capacity', 'amenities',
+          'hourlyRateEur', 'eveningRateEur', 'weekendRateEur',
+          'status', 'updatedBy', 'updatedAt'
+        ])
+        && hasRequiredFields([
+          'orgId', 'name', 'areaSqm', 'capacity',
+          'hourlyRateEur', 'eveningRateEur', 'weekendRateEur',
+          'status', 'updatedBy', 'updatedAt'
+        ])
+        && data.orgId is string && data.orgId == orgId
+        && isStringRange(data.name, 1, 120)
+        && isNumberRange(data.areaSqm, 0, 50000)
+        && isNumberRange(data.capacity, 1, 50000)
+        && isOptionalString(data, 'amenities', 400)
+        && isNumberRange(data.hourlyRateEur, 0, 10000)
+        && isNumberRange(data.eveningRateEur, 0, 50000)
+        && isNumberRange(data.weekendRateEur, 0, 50000)
+        && data.status in ['Verfügbar', 'Wartung', 'Gesperrt']
+        && isStringRange(data.updatedBy, 1, 128)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTenant(data, orgId) {
+      return hasOnlyAllowedFields([
+          'orgId', 'name', 'contactName', 'contactEmail', 'phone',
+          'linkedOrgHandle', 'billingModel', 'defaultRateEur',
+          'keyAccess', 'status', 'notes', 'updatedBy', 'updatedAt'
+        ])
+        && hasRequiredFields([
+          'orgId', 'name', 'contactName', 'billingModel', 'defaultRateEur',
+          'keyAccess', 'status', 'updatedBy', 'updatedAt'
+        ])
+        && data.orgId is string && data.orgId == orgId
+        && isStringRange(data.name, 1, 140)
+        && isStringMax(data.contactName, 120)
+        && isOptionalEmail(data, 'contactEmail')
+        && isOptionalString(data, 'phone', 60)
+        && isOptionalString(data, 'linkedOrgHandle', 80)
+        && data.billingModel in [
+          'Pauschale', 'Umsatzbeteiligung', 'Stundensatz', 'Kooperation'
+        ]
+        && isNumberRange(data.defaultRateEur, 0, 50000)
+        && data.keyAccess in ['Eigen-Schlüssel', 'Übergabe', 'Code']
+        && data.status in ['Stammmieter', 'Gastmieter', 'Anfrage', 'Pausiert']
+        && isOptionalString(data, 'notes', 600)
+        && isStringRange(data.updatedBy, 1, 128)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidRoomBooking(data, orgId) {
+      return hasOnlyAllowedFields([
+          'orgId', 'roomId', 'roomName', 'tenantId', 'tenantName',
+          'eventTitle', 'date', 'startTime', 'endTime', 'setupNotes',
+          'rentEur', 'rentNeco', 'depositEur', 'status', 'paymentStatus',
+          'keyHandover', 'cleaningDone', 'updatedBy', 'updatedAt'
+        ])
+        && hasRequiredFields([
+          'orgId', 'roomId', 'roomName', 'tenantName',
+          'eventTitle', 'date', 'startTime', 'endTime',
+          'rentEur', 'rentNeco', 'depositEur', 'status', 'paymentStatus',
+          'keyHandover', 'cleaningDone', 'updatedBy', 'updatedAt'
+        ])
+        && data.orgId is string && data.orgId == orgId
+        && isStringRange(data.roomId, 1, 100)
+        && isStringRange(data.roomName, 1, 120)
+        && isOptionalString(data, 'tenantId', 100)
+        && isStringRange(data.tenantName, 1, 140)
+        && isStringRange(data.eventTitle, 1, 180)
+        && isValidYmdDate(data.date)
+        && isValidHmTime(data.startTime)
+        && isValidHmTime(data.endTime)
+        && isOptionalString(data, 'setupNotes', 400)
+        && isNumberRange(data.rentEur, 0, 100000)
+        && isNumberRange(data.rentNeco, 0, 100000)
+        && isNumberRange(data.depositEur, 0, 50000)
+        && data.status in ['Anfrage', 'Reserviert', 'Bestätigt', 'Abgerechnet', 'Storniert']
+        && data.paymentStatus in ['Offen', 'Angezahlt', 'Bezahlt']
+        && data.keyHandover in ['Offen', 'Übergeben', 'Zurück']
+        && data.cleaningDone is bool
         && isStringRange(data.updatedBy, 1, 128)
         && data.updatedAt is timestamp;
     }
@@ -985,7 +1129,65 @@ service cloud.firestore {
         allow delete: if isOrgAdmin(orgId);
       }
 
-      // 13. Audit Logs (strictly append-only; read: owner/admin, create: org member)
+      // 13. Bookable Rooms / Spaces (public non-sensitive catalog; NO PII)
+      match /rooms/{roomId} {
+        allow read: if true;
+
+        allow create: if isEventManager(orgId)
+          && orgExists(orgId)
+          && request.resource.data.updatedBy == request.auth.uid
+          && isValidRoom(request.resource.data, orgId);
+
+        allow update: if isEventManager(orgId)
+          && areImmutableFieldsUnchanged(['orgId'])
+          && request.resource.data.updatedBy == request.auth.uid
+          && isValidRoom(request.resource.data, orgId);
+
+        allow delete: if isOrgAdmin(orgId);
+      }
+
+      // 14. Location Tenants / Resident Organizers (strictly private — contains PII & billing rates)
+      match /tenants/{tenantId} {
+        allow read: if isCrewLead(orgId);
+
+        allow create: if isEventManager(orgId)
+          && orgExists(orgId)
+          && request.resource.data.updatedBy == request.auth.uid
+          && isValidTenant(request.resource.data, orgId);
+
+        allow update: if isEventManager(orgId)
+          && areImmutableFieldsUnchanged(['orgId'])
+          && request.resource.data.updatedBy == request.auth.uid
+          && isValidTenant(request.resource.data, orgId);
+
+        allow delete: if isOrgAdmin(orgId);
+      }
+
+      // 15. Room Bookings & Handovers (strictly private to org members; scoped crew_lead handover update)
+      match /roomBookings/{bookingId} {
+        allow read: if isOrgMember(orgId);
+
+        allow create: if isEventManager(orgId)
+          && orgExists(orgId)
+          && request.resource.data.updatedBy == request.auth.uid
+          && isValidRoomBooking(request.resource.data, orgId);
+
+        allow update: if isAuthenticated()
+          && isValidRoomBooking(request.resource.data, orgId)
+          && areImmutableFieldsUnchanged(['orgId'])
+          && request.resource.data.updatedBy == request.auth.uid
+          && (
+            isEventManager(orgId)
+            // Crew lead may only update operational key handover & cleaning status
+            || (isCrewLead(orgId)
+              && request.resource.data.diff(resource.data).affectedKeys()
+                .hasOnly(['keyHandover', 'cleaningDone', 'updatedBy', 'updatedAt']))
+          );
+
+        allow delete: if isOrgAdmin(orgId);
+      }
+
+      // 16. Audit Logs (strictly append-only; read: owner/admin, create: org member)
       match /auditLogs/{logId} {
         allow read: if isOrgAdmin(orgId);
 

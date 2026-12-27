@@ -18,11 +18,17 @@ import type {
   EventDoc,
   FinanceEntryDoc,
   InventoryItemDoc,
+  KeyHandoverStatus,
   OrgInviteDoc,
   OrgRole,
+  PaymentStatus,
   PayoutSettingsDoc,
+  RoomBookingDoc,
+  RoomBookingStatus,
+  RoomDoc,
   ShiftDoc,
   TaskDoc,
+  TenantDoc,
 } from '../types';
 
 function verifiedActorEmail(user: User): string {
@@ -217,6 +223,64 @@ export async function bootstrapPilotOrganization(user: User, bundle: PilotSeedBu
       dueDate: comp.dueDate || '',
       reference: comp.reference || '',
       notes: comp.notes || '',
+      updatedBy: user.uid,
+      updatedAt: serverTimestamp(),
+    });
+  }
+
+  for (const room of bundle.rooms || []) {
+    seedBatch.set(doc(db, 'organizations', orgId, 'rooms', room.id), {
+      orgId,
+      name: room.name,
+      areaSqm: room.areaSqm,
+      capacity: room.capacity,
+      amenities: room.amenities || '',
+      hourlyRateEur: room.hourlyRateEur,
+      eveningRateEur: room.eveningRateEur,
+      weekendRateEur: room.weekendRateEur,
+      status: room.status,
+      updatedBy: user.uid,
+      updatedAt: serverTimestamp(),
+    });
+  }
+
+  for (const tenant of bundle.tenants || []) {
+    seedBatch.set(doc(db, 'organizations', orgId, 'tenants', tenant.id), {
+      orgId,
+      name: tenant.name,
+      contactName: tenant.contactName,
+      contactEmail: tenant.contactEmail || '',
+      phone: tenant.phone || '',
+      linkedOrgHandle: tenant.linkedOrgHandle || '',
+      billingModel: tenant.billingModel,
+      defaultRateEur: tenant.defaultRateEur,
+      keyAccess: tenant.keyAccess,
+      status: tenant.status,
+      notes: tenant.notes || '',
+      updatedBy: user.uid,
+      updatedAt: serverTimestamp(),
+    });
+  }
+
+  for (const rb of bundle.roomBookings || []) {
+    seedBatch.set(doc(db, 'organizations', orgId, 'roomBookings', rb.id), {
+      orgId,
+      roomId: rb.roomId,
+      roomName: rb.roomName,
+      tenantId: rb.tenantId || '',
+      tenantName: rb.tenantName,
+      eventTitle: rb.eventTitle,
+      date: rb.date,
+      startTime: rb.startTime,
+      endTime: rb.endTime,
+      setupNotes: rb.setupNotes || '',
+      rentEur: rb.rentEur,
+      rentNeco: rb.rentNeco,
+      depositEur: rb.depositEur,
+      status: rb.status,
+      paymentStatus: rb.paymentStatus,
+      keyHandover: rb.keyHandover,
+      cleaningDone: rb.cleaningDone,
       updatedBy: user.uid,
       updatedAt: serverTimestamp(),
     });
@@ -627,3 +691,162 @@ export async function revokeInvite(orgId: string, user: User, emailLower: string
   await deleteDoc(doc(db, 'organizations', orgId, 'invites', emailLower));
   await logOrgAudit(orgId, user, 'invite.revoke', 'invite', emailLower, `Einladung ${emailLower} widerrufen`);
 }
+
+export async function saveRoom(
+  orgId: string,
+  user: User,
+  payload: Omit<RoomDoc, 'id' | 'orgId' | 'updatedBy' | 'updatedAt'>,
+  existingId?: string,
+): Promise<string> {
+  const id = existingId || `rm-${Date.now().toString(36)}`;
+  const ref = doc(db, 'organizations', orgId, 'rooms', id);
+  const body = {
+    orgId,
+    name: payload.name.trim().slice(0, 120),
+    areaSqm: Math.max(0, Math.min(50000, Number(payload.areaSqm || 0))),
+    capacity: Math.max(1, Math.min(50000, Number(payload.capacity || 50))),
+    amenities: (payload.amenities || '').trim().slice(0, 400),
+    hourlyRateEur: Math.max(0, Math.min(10000, Number(payload.hourlyRateEur || 0))),
+    eveningRateEur: Math.max(0, Math.min(50000, Number(payload.eveningRateEur || 0))),
+    weekendRateEur: Math.max(0, Math.min(50000, Number(payload.weekendRateEur || 0))),
+    status: payload.status,
+    updatedBy: user.uid,
+    updatedAt: serverTimestamp(),
+  };
+  if (existingId) {
+    await updateDoc(ref, body);
+  } else {
+    await setDoc(ref, body);
+  }
+  await logOrgAudit(orgId, user, existingId ? 'room.update' : 'room.create', 'room', id, `Raum "${payload.name}" gespeichert`);
+  return id;
+}
+
+export async function saveTenant(
+  orgId: string,
+  user: User,
+  payload: Omit<TenantDoc, 'id' | 'orgId' | 'updatedBy' | 'updatedAt'>,
+  existingId?: string,
+): Promise<string> {
+  const id = existingId || `ten-${Date.now().toString(36)}`;
+  const ref = doc(db, 'organizations', orgId, 'tenants', id);
+  const body = {
+    orgId,
+    name: payload.name.trim().slice(0, 140),
+    contactName: (payload.contactName || '').trim().slice(0, 120),
+    contactEmail: (payload.contactEmail || '').trim().slice(0, 200),
+    phone: (payload.phone || '').trim().slice(0, 60),
+    linkedOrgHandle: (payload.linkedOrgHandle || '').trim().toLowerCase().slice(0, 80),
+    billingModel: payload.billingModel,
+    defaultRateEur: Math.max(0, Math.min(50000, Number(payload.defaultRateEur || 0))),
+    keyAccess: payload.keyAccess,
+    status: payload.status,
+    notes: (payload.notes || '').trim().slice(0, 600),
+    updatedBy: user.uid,
+    updatedAt: serverTimestamp(),
+  };
+  if (existingId) {
+    await updateDoc(ref, body);
+  } else {
+    await setDoc(ref, body);
+  }
+  await logOrgAudit(orgId, user, existingId ? 'tenant.update' : 'tenant.create', 'tenant', id, `Mieter "${payload.name}" gespeichert`);
+  return id;
+}
+
+export async function saveRoomBooking(
+  orgId: string,
+  user: User,
+  payload: Omit<RoomBookingDoc, 'id' | 'orgId' | 'updatedBy' | 'updatedAt'>,
+  existingId?: string,
+): Promise<string> {
+  const id = existingId || `rb-${Date.now().toString(36)}`;
+  const ref = doc(db, 'organizations', orgId, 'roomBookings', id);
+  const body = {
+    orgId,
+    roomId: payload.roomId.trim().slice(0, 100),
+    roomName: payload.roomName.trim().slice(0, 120),
+    tenantId: (payload.tenantId || '').trim().slice(0, 100),
+    tenantName: payload.tenantName.trim().slice(0, 140),
+    eventTitle: payload.eventTitle.trim().slice(0, 180),
+    date: payload.date,
+    startTime: payload.startTime,
+    endTime: payload.endTime,
+    setupNotes: (payload.setupNotes || '').trim().slice(0, 400),
+    rentEur: Math.max(0, Math.min(100000, Number(payload.rentEur || 0))),
+    rentNeco: Math.max(0, Math.min(100000, Number(payload.rentNeco || 0))),
+    depositEur: Math.max(0, Math.min(50000, Number(payload.depositEur || 0))),
+    status: payload.status,
+    paymentStatus: payload.paymentStatus,
+    keyHandover: payload.keyHandover,
+    cleaningDone: Boolean(payload.cleaningDone),
+    updatedBy: user.uid,
+    updatedAt: serverTimestamp(),
+  };
+  if (existingId) {
+    await updateDoc(ref, body);
+  } else {
+    await setDoc(ref, body);
+  }
+  await logOrgAudit(
+    orgId,
+    user,
+    existingId ? 'roomBooking.update' : 'roomBooking.create',
+    'roomBooking',
+    id,
+    `Belegung "${payload.eventTitle}" (${payload.date} ${payload.startTime}–${payload.endTime})`,
+  );
+  return id;
+}
+
+export async function updateBookingStatus(
+  orgId: string,
+  user: User,
+  booking: RoomBookingDoc,
+  status: RoomBookingStatus,
+  paymentStatus: PaymentStatus,
+): Promise<void> {
+  await updateDoc(doc(db, 'organizations', orgId, 'roomBookings', booking.id), {
+    status,
+    paymentStatus,
+    updatedBy: user.uid,
+    updatedAt: serverTimestamp(),
+  });
+  await logOrgAudit(
+    orgId,
+    user,
+    'roomBooking.status',
+    'roomBooking',
+    booking.id,
+    `"${booking.eventTitle}" → ${status} / Zahlung: ${paymentStatus}`,
+  );
+}
+
+export async function updateBookingHandover(
+  orgId: string,
+  user: User,
+  booking: RoomBookingDoc,
+  keyHandover: KeyHandoverStatus,
+  cleaningDone: boolean,
+): Promise<void> {
+  await updateDoc(doc(db, 'organizations', orgId, 'roomBookings', booking.id), {
+    keyHandover,
+    cleaningDone,
+    updatedBy: user.uid,
+    updatedAt: serverTimestamp(),
+  });
+  await logOrgAudit(
+    orgId,
+    user,
+    'roomBooking.handover',
+    'roomBooking',
+    booking.id,
+    `Übergabe "${booking.eventTitle}": Schlüssel=${keyHandover}, Besenrein=${cleaningDone ? 'Ja' : 'Nein'}`,
+  );
+}
+
+export async function deleteRoomBooking(orgId: string, user: User, booking: RoomBookingDoc): Promise<void> {
+  await deleteDoc(doc(db, 'organizations', orgId, 'roomBookings', booking.id));
+  await logOrgAudit(orgId, user, 'roomBooking.delete', 'roomBooking', booking.id, `Belegung "${booking.eventTitle}" gelöscht`);
+}
+

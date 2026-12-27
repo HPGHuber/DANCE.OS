@@ -265,6 +265,82 @@
         "updatedAt": "timestamp"
       }
     },
+    "organizations/{orgId}/rooms/{roomId}": {
+      "description": "Bookable rooms/spaces inside an event location (e.g., Rote Fabrik 200m² main floor, roof terrace, tea kitchen, sauna).",
+      "access": {
+        "read": "public (non-sensitive room directory) or org members",
+        "create": "org owner, admin, or event_manager",
+        "update": "org owner, admin, or event_manager",
+        "delete": "org owner or admin"
+      },
+      "fields": {
+        "orgId": "string (== orgId)",
+        "name": "string (1..120)",
+        "areaSqm": "number (0..50000)",
+        "capacity": "number (1..50000)",
+        "amenities": "string (optional, max 400)",
+        "hourlyRateEur": "number (0..10000)",
+        "eveningRateEur": "number (0..50000)",
+        "weekendRateEur": "number (0..50000)",
+        "status": "enum: Verfügbar | Wartung | Gesperrt",
+        "updatedBy": "string (uid)",
+        "updatedAt": "timestamp"
+      }
+    },
+    "organizations/{orgId}/tenants/{tenantId}": {
+      "description": "Event organizers and resident/guest tenants renting rooms at this location (strictly private to org).",
+      "access": {
+        "read": "org owner, admin, event_manager, or crew_lead",
+        "create": "org owner, admin, or event_manager",
+        "update": "org owner, admin, or event_manager",
+        "delete": "org owner or admin"
+      },
+      "fields": {
+        "orgId": "string (== orgId)",
+        "name": "string (1..140)",
+        "contactName": "string (max 120)",
+        "contactEmail": "string (optional, valid email or empty, max 200)",
+        "phone": "string (optional, max 60)",
+        "linkedOrgHandle": "string (optional, max 80)",
+        "billingModel": "enum: Pauschale | Umsatzbeteiligung | Stundensatz | Kooperation",
+        "defaultRateEur": "number (0..50000)",
+        "keyAccess": "enum: Eigen-Schlüssel | Übergabe | Code",
+        "status": "enum: Stammmieter | Gastmieter | Anfrage | Pausiert",
+        "notes": "string (optional, max 600)",
+        "updatedBy": "string (uid)",
+        "updatedAt": "timestamp"
+      }
+    },
+    "organizations/{orgId}/roomBookings/{bookingId}": {
+      "description": "Room reservations, rental contracts, key handovers, cleaning checklists, and rent settlements per tenant.",
+      "access": {
+        "read": "org members only",
+        "create": "org owner, admin, or event_manager",
+        "update": "org owner/admin/event_manager (full), OR crew_lead updating only keyHandover, cleaningDone, updatedBy, updatedAt",
+        "delete": "org owner or admin"
+      },
+      "fields": {
+        "orgId": "string (== orgId)",
+        "roomId": "string (1..100)",
+        "roomName": "string (1..120)",
+        "tenantId": "string (optional, max 100)",
+        "tenantName": "string (1..140)",
+        "eventTitle": "string (1..180)",
+        "date": "string (YYYY-MM-DD)",
+        "startTime": "string (HH:MM)",
+        "endTime": "string (HH:MM)",
+        "setupNotes": "string (optional, max 400)",
+        "rentEur": "number (0..100000)",
+        "rentNeco": "number (0..100000)",
+        "depositEur": "number (0..50000)",
+        "status": "enum: Anfrage | Reserviert | Bestätigt | Abgerechnet | Storniert",
+        "paymentStatus": "enum: Offen | Angezahlt | Bezahlt",
+        "keyHandover": "enum: Offen | Übergeben | Zurück",
+        "cleaningDone": "bool",
+        "updatedBy": "string (uid)",
+        "updatedAt": "timestamp"
+      }
+    },
     "organizations/{orgId}/auditLogs/{logId}": {
       "description": "Append-only organization audit log.",
       "access": {

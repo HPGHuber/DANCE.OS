@@ -2,6 +2,7 @@ export type OrgRole = 'owner' | 'admin' | 'event_manager' | 'crew_lead' | 'volun
 
 export type NavPage =
   | 'overview'
+  | 'venue'
   | 'events'
   | 'tickets'
   | 'neco'
@@ -257,6 +258,71 @@ export interface BridgeState {
   bookings: BridgeBooking[];
   waitlist: BridgeWaitlistEntry[];
   necoFlow: NecoFlowState | null;
+}
+
+export type RoomStatus = 'Verfügbar' | 'Wartung' | 'Gesperrt';
+
+export interface RoomDoc {
+  id: string;
+  orgId: string;
+  name: string;
+  areaSqm: number;
+  capacity: number;
+  amenities?: string;
+  hourlyRateEur: number;
+  eveningRateEur: number;
+  weekendRateEur: number;
+  status: RoomStatus;
+  updatedBy?: string;
+  updatedAt?: unknown;
+}
+
+export type TenantBillingModel = 'Pauschale' | 'Umsatzbeteiligung' | 'Stundensatz' | 'Kooperation';
+export type TenantKeyAccess = 'Eigen-Schlüssel' | 'Übergabe' | 'Code';
+export type TenantStatus = 'Stammmieter' | 'Gastmieter' | 'Anfrage' | 'Pausiert';
+
+export interface TenantDoc {
+  id: string;
+  orgId: string;
+  name: string;
+  contactName: string;
+  contactEmail?: string;
+  phone?: string;
+  linkedOrgHandle?: string;
+  billingModel: TenantBillingModel;
+  defaultRateEur: number;
+  keyAccess: TenantKeyAccess;
+  status: TenantStatus;
+  notes?: string;
+  updatedBy?: string;
+  updatedAt?: unknown;
+}
+
+export type RoomBookingStatus = 'Anfrage' | 'Reserviert' | 'Bestätigt' | 'Abgerechnet' | 'Storniert';
+export type PaymentStatus = 'Offen' | 'Angezahlt' | 'Bezahlt';
+export type KeyHandoverStatus = 'Offen' | 'Übergeben' | 'Zurück';
+
+export interface RoomBookingDoc {
+  id: string;
+  orgId: string;
+  roomId: string;
+  roomName: string;
+  tenantId?: string;
+  tenantName: string;
+  eventTitle: string;
+  date: string; // YYYY-MM-DD
+  startTime: string; // HH:MM
+  endTime: string; // HH:MM
+  setupNotes?: string;
+  rentEur: number;
+  rentNeco: number;
+  depositEur: number;
+  status: RoomBookingStatus;
+  paymentStatus: PaymentStatus;
+  keyHandover: KeyHandoverStatus;
+  cleaningDone: boolean;
+  updatedBy?: string;
+  updatedAt?: unknown;
 }
 
 export const ROLE_LABELS: Record<OrgRole, string> = {

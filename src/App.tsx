@@ -29,13 +29,19 @@ import {
   createNewOrganization,
   createShift,
   deleteFinanceEntry,
+  deleteRoomBooking,
   inviteOrgMember,
   removeMember,
   revokeInvite,
   saveEvent,
   savePayoutSettings,
+  saveRoom,
+  saveRoomBooking,
+  saveTenant,
   toggleEventPublish,
   toggleTaskDone,
+  updateBookingHandover,
+  updateBookingStatus,
   updateComplianceStatus,
   updateMemberRole,
   upsertUserProfile,
@@ -56,14 +62,24 @@ import type {
   OrgInviteDoc,
   OrgMemberDoc,
   OrgRole,
+  PaymentStatus,
   PayoutSettingsDoc,
+  RoomBookingDoc,
+  RoomBookingStatus,
+  RoomDoc,
+  RoomStatus,
   ShiftDoc,
   TaskDoc,
+  TenantBillingModel,
+  TenantDoc,
+  TenantKeyAccess,
+  TenantStatus,
 } from './types';
 import { canManageCrew, canManageEvents, canManageOrg, ROLE_LABELS } from './types';
 import { formatDateDE } from './utils/dates';
 import { Sidebar } from './components/Sidebar';
 import { OverviewView } from './components/OverviewView';
+import { VenueManagementView } from './components/VenueManagementView';
 import { EventsView } from './components/EventsView';
 import { TicketsView } from './components/TicketsView';
 import { NecoPayoutView } from './components/NecoPayoutView';
@@ -75,6 +91,7 @@ import { EntityModal, type ModalKind } from './components/EntityModal';
 
 const VALID_PAGES: NavPage[] = [
   'overview',
+  'venue',
   'events',
   'tickets',
   'neco',
@@ -89,12 +106,19 @@ const VALID_PAGES: NavPage[] = [
 function getInitialRoute(): { orgId: string; page: NavPage } {
   const q = new URLSearchParams(window.location.search);
   const qOrg = (q.get('org') || '').toLowerCase();
-  let orgId = 'ecstatic-dance-munich';
-  if (qOrg === 'home-muenchen' || qOrg === 'home') orgId = 'home-muenchen';
+  let orgId = 'rote-fabrik-muenchen';
+  if (qOrg === 'rote-fabrik' || qOrg === 'rote-fabrik-muenchen') orgId = 'rote-fabrik-muenchen';
+  else if (qOrg === 'spiritwave' || qOrg === 'spiritwave-munich' || qOrg === 'spiritwave.de') orgId = 'spiritwave-munich';
+  else if (qOrg === 'home-muenchen' || qOrg === 'home') orgId = 'home-muenchen';
+  else if (qOrg === 'ecstatic-dance-munich' || qOrg === 'ecstatic-munich') orgId = 'ecstatic-dance-munich';
   else if (/^[a-z0-9][a-z0-9-]{1,59}$/.test(qOrg)) orgId = qOrg;
 
   const qPage = (q.get('page') || '').toLowerCase() as NavPage;
-  const page: NavPage = VALID_PAGES.includes(qPage) ? qPage : 'overview';
+  const page: NavPage = VALID_PAGES.includes(qPage)
+    ? qPage
+    : orgId === 'rote-fabrik-muenchen' && qOrg
+      ? 'venue'
+      : 'overview';
   return { orgId, page };
 }
 
@@ -122,6 +146,9 @@ export function App() {
   const [pendingSelfInvite, setPendingSelfInvite] = useState<OrgInviteDoc | null>(null);
 
   const [events, setEvents] = useState<EventDoc[]>([]);
+  const [rooms, setRooms] = useState<RoomDoc[]>([]);
+  const [tenants, setTenants] = useState<TenantDoc[]>([]);
+  const [roomBookings, setRoomBookings] = useState<RoomBookingDoc[]>([]);
   const [shifts, setShifts] = useState<ShiftDoc[]>([]);
   const [tasks, setTasks] = useState<TaskDoc[]>([]);
   const [inventory, setInventory] = useState<InventoryItemDoc[]>([]);
@@ -239,7 +266,22 @@ export function App() {
     return () => unsubs.forEach((u) => u());
   }, [user, activeOrg.id, orgExistsInDb]);
 
-  // 4. Subscribe to events (public published events when signed out/non-member; ALL org events when member)
+  // 4. Subscribe to public rooms catalog & events (public published when signed out; ALL org events when member)
+  useEffect(() => {
+    const pilotFallbackRooms = PILOT_ORGANIZATIONS[activeOrg.id]?.rooms || [];
+    if (!orgExistsInDb) {
+      setRooms(pilotFallbackRooms);
+      return;
+    }
+    return onSnapshot(
+      collection(db, 'organizations', activeOrg.id, 'rooms'),
+      (snap) => {
+        setRooms(snap.docs.map((d) => ({ ...(d.data() as RoomDoc), id: d.id })));
+      },
+      () => setRooms(pilotFallbackRooms),
+    );
+  }, [activeOrg.id, orgExistsInDb]);
+
   useEffect(() => {
     const pilotFallback = PILOT_ORGANIZATIONS[activeOrg.id]?.events || [];
     if (!orgExistsInDb) {
@@ -269,6 +311,8 @@ export function App() {
 
   // 5. Role-scoped private subcollection subscriptions (strictly multi-tenant!)
   useEffect(() => {
+    setTenants([]);
+    setRoomBookings([]);
     setShifts([]);
     setTasks([]);
     setInventory([]);
@@ -286,6 +330,11 @@ export function App() {
     const orgId = activeOrg.id;
 
     // Member-level collections (all org members)
+    unsubs.push(
+      onSnapshot(collection(db, 'organizations', orgId, 'roomBookings'), (snap) => {
+        setRoomBookings(snap.docs.map((d) => ({ ...(d.data() as RoomBookingDoc), id: d.id })));
+      }),
+    );
     unsubs.push(
       onSnapshot(collection(db, 'organizations', orgId, 'shifts'), (snap) => {
         setShifts(snap.docs.map((d) => ({ ...(d.data() as ShiftDoc), id: d.id })));
@@ -309,6 +358,11 @@ export function App() {
 
     // Crew-lead+ collections
     if (canManageCrew(userRole)) {
+      unsubs.push(
+        onSnapshot(collection(db, 'organizations', orgId, 'tenants'), (snap) => {
+          setTenants(snap.docs.map((d) => ({ ...(d.data() as TenantDoc), id: d.id })));
+        }),
+      );
       unsubs.push(
         onSnapshot(collection(db, 'organizations', orgId, 'artists'), (snap) => {
           setArtists(snap.docs.map((d) => ({ ...(d.data() as ArtistDoc), id: d.id })));
@@ -583,6 +637,78 @@ export function App() {
           data.role as Exclude<OrgRole, 'owner'>,
         );
         showToast(`✓ Einladung für ${data.email} gespeichert.`);
+        return;
+      }
+
+      if (kind.type === 'room') {
+        await saveRoom(
+          activeOrg.id,
+          user,
+          {
+            name: data.name,
+            areaSqm: Number(data.areaSqm || 0),
+            capacity: Number(data.capacity || 50),
+            amenities: data.amenities || '',
+            hourlyRateEur: Number(data.hourlyRateEur || 0),
+            eveningRateEur: Number(data.eveningRateEur || 0),
+            weekendRateEur: Number(data.weekendRateEur || 0),
+            status: (data.status || 'Verfügbar') as RoomStatus,
+          },
+          kind.edit?.id,
+        );
+        showToast(`✓ Raum "${data.name}" gespeichert.`);
+        return;
+      }
+
+      if (kind.type === 'tenant') {
+        await saveTenant(
+          activeOrg.id,
+          user,
+          {
+            name: data.name,
+            contactName: data.contactName || '',
+            contactEmail: data.contactEmail || '',
+            phone: data.phone || '',
+            linkedOrgHandle: data.linkedOrgHandle || '',
+            billingModel: (data.billingModel || 'Pauschale') as TenantBillingModel,
+            defaultRateEur: Number(data.defaultRateEur || 0),
+            keyAccess: (data.keyAccess || 'Übergabe') as TenantKeyAccess,
+            status: (data.status || 'Gastmieter') as TenantStatus,
+            notes: data.notes || '',
+          },
+          kind.edit?.id,
+        );
+        showToast(`✓ Mieter "${data.name}" gespeichert.`);
+        return;
+      }
+
+      if (kind.type === 'roomBooking') {
+        const selectedRoom = rooms.find((r) => r.id === data.roomId);
+        const selectedTenant = tenants.find((t) => t.id === data.tenantId);
+        await saveRoomBooking(
+          activeOrg.id,
+          user,
+          {
+            roomId: data.roomId || 'default-room',
+            roomName: selectedRoom?.name || 'Hauptraum',
+            tenantId: selectedTenant?.id || '',
+            tenantName: data.tenantName.trim() || selectedTenant?.name || 'Mieter',
+            eventTitle: data.eventTitle,
+            date: data.date,
+            startTime: data.startTime,
+            endTime: data.endTime,
+            setupNotes: data.setupNotes || '',
+            rentEur: Number(data.rentEur || 0),
+            rentNeco: Number(data.rentNeco || 0),
+            depositEur: Number(data.depositEur || 0),
+            status: (data.status || 'Bestätigt') as RoomBookingStatus,
+            paymentStatus: (data.paymentStatus || 'Offen') as PaymentStatus,
+            keyHandover: kind.edit?.keyHandover || 'Offen',
+            cleaningDone: kind.edit?.cleaningDone || false,
+          },
+          kind.edit?.id,
+        );
+        showToast(`✓ Raumbuchung "${data.eventTitle}" gespeichert.`);
       }
     } catch (err) {
       showToast(formatFirestoreError(err, 'write', `organizations/${activeOrg.id}`));
@@ -593,9 +719,15 @@ export function App() {
   const pageMeta: Record<NavPage, { title: string; sub: string; primaryLabel?: string; primaryAction?: () => void }> = {
     overview: {
       title: `Servus, ${activeOrg.name}.`,
-      sub: 'DANCE OS 2.0 — Mandantenfähiges Veranstalter-OS im HEAVEN Organismus.',
+      sub: 'DANCE OS 2.0 — Mandantenfähiges Veranstalter- & Location-OS im HEAVEN Organismus.',
       primaryLabel: canManageEvents(userRole) ? '＋ Neues Event' : undefined,
       primaryAction: () => setModal({ type: 'event' }),
+    },
+    venue: {
+      title: 'Location, Räume & Mieter',
+      sub: 'Raumbelegung mit Konfliktprüfung, Stamm- & Gastmieter, Schlüsselübergabe & Mietabrechnung.',
+      primaryLabel: canManageEvents(userRole) ? '＋ Raumbuchung' : undefined,
+      primaryAction: () => setModal({ type: 'roomBooking' }),
     },
     events: {
       title: 'Events & Live-Feed',
@@ -821,6 +953,114 @@ export function App() {
                 );
               }}
               onNavigate={setActivePage}
+            />
+          )}
+
+          {activePage === 'venue' && (
+            <VenueManagementView
+              org={activeOrg}
+              rooms={rooms}
+              tenants={tenants}
+              bookings={roomBookings}
+              userRole={userRole}
+              onAddRoom={() => setModal({ type: 'room' })}
+              onEditRoom={(r) => setModal({ type: 'room', edit: r })}
+              onAddTenant={() => setModal({ type: 'tenant' })}
+              onEditTenant={(t) => setModal({ type: 'tenant', edit: t })}
+              onAddBooking={() => setModal({ type: 'roomBooking' })}
+              onEditBooking={(b) => setModal({ type: 'roomBooking', edit: b })}
+              onUpdateBookingStatus={(b, status, paymentStatus) => {
+                if (!user) return;
+                void updateBookingStatus(activeOrg.id, user, b, status, paymentStatus)
+                  .then(() => showToast(`✓ Status aktualisiert: ${status} · Zahlung: ${paymentStatus}`))
+                  .catch((err) =>
+                    showToast(
+                      formatFirestoreError(err, 'update', `organizations/${activeOrg.id}/roomBookings/${b.id}`),
+                    ),
+                  );
+              }}
+              onUpdateHandover={(b, keyHandover, cleaningDone) => {
+                if (!user) return;
+                void updateBookingHandover(activeOrg.id, user, b, keyHandover, cleaningDone)
+                  .then(() => showToast('✓ Übergabe-Status gespeichert.'))
+                  .catch((err) =>
+                    showToast(
+                      formatFirestoreError(err, 'update', `organizations/${activeOrg.id}/roomBookings/${b.id}`),
+                    ),
+                  );
+              }}
+              onBookRentToFinance={(b) => {
+                if (!user) return;
+                const jobs: Promise<void>[] = [];
+                if (b.rentEur > 0) {
+                  jobs.push(
+                    createFinanceEntry(activeOrg.id, user, {
+                      date: b.date,
+                      kind: 'income',
+                      currency: 'EUR',
+                      amount: b.rentEur,
+                      category: 'Raumvermietung',
+                      label: `Raummiete ${b.roomName} · ${b.tenantName} (${b.eventTitle})`,
+                      receiptRef: `MIETE-${b.date}`,
+                    }),
+                  );
+                }
+                if (b.rentNeco > 0) {
+                  jobs.push(
+                    createFinanceEntry(activeOrg.id, user, {
+                      date: b.date,
+                      kind: 'income',
+                      currency: 'NECO',
+                      amount: b.rentNeco,
+                      category: 'Raumvermietung (NECO)',
+                      label: `Raummiete ${b.roomName} · ${b.tenantName} (${b.eventTitle})`,
+                      receiptRef: `MIETE-NECO-${b.date}`,
+                    }),
+                  );
+                }
+                void Promise.all(jobs)
+                  .then(() => showToast('✓ Raummiete im Finanz-Journal (DATEV-Export) verbucht!'))
+                  .catch((err) =>
+                    showToast(formatFirestoreError(err, 'create', `organizations/${activeOrg.id}/finances`)),
+                  );
+              }}
+              onPublishBookingAsEvent={(b) => {
+                if (!user) return;
+                void saveEvent(activeOrg.id, activeOrg.handle, activeOrg.spaceId, user, {
+                  name: `${b.eventTitle} @ ${activeOrg.name.replace(' (Location)', '')}`,
+                  date: b.date,
+                  time: `${b.startTime}–${b.endTime}`,
+                  venue: activeOrg.venue,
+                  region: 'München',
+                  category: 'Conscious Dance',
+                  priceEur: activeOrg.ticketPriceEur,
+                  priceNeco: activeOrg.ticketPriceEur,
+                  priceNote: `Mieter: ${b.tenantName}`,
+                  capacity: activeOrg.capacity,
+                  status: 'Live auf SpiritHeaven',
+                  published: true,
+                  url: activeOrg.website || '',
+                })
+                  .then(() => showToast('✓ Belegung als öffentliches Event in /events.json veröffentlicht!'))
+                  .catch((err) =>
+                    showToast(formatFirestoreError(err, 'create', `organizations/${activeOrg.id}/events`)),
+                  );
+              }}
+              onDeleteBooking={(b) => {
+                if (!user) return;
+                void deleteRoomBooking(activeOrg.id, user, b)
+                  .then(() => showToast('Raumbuchung gelöscht.'))
+                  .catch((err) =>
+                    showToast(
+                      formatFirestoreError(err, 'delete', `organizations/${activeOrg.id}/roomBookings/${b.id}`),
+                    ),
+                  );
+              }}
+              onSwitchToOrg={(orgHandle) => {
+                setActiveOrgId(orgHandle);
+                setActivePage('overview');
+                showToast(`Gewechselt zu Workspace @${orgHandle}`);
+              }}
             />
           )}
 
@@ -1089,6 +1329,8 @@ export function App() {
         modal={modal}
         org={activeOrg}
         events={events}
+        rooms={rooms}
+        tenants={tenants}
         userRole={userRole}
         onClose={() => setModal(null)}
         onSubmit={handleModalSubmit}

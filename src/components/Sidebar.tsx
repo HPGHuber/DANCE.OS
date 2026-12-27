@@ -15,6 +15,7 @@ interface SidebarProps {
 
 const NAV_ITEMS: Array<{ id: NavPage; icon: string; label: string; group: 'ops' | 'gov' }> = [
   { id: 'overview', icon: '◫', label: 'Overview', group: 'ops' },
+  { id: 'venue', icon: '🏛', label: 'Location & Mieter', group: 'ops' },
   { id: 'events', icon: '▦', label: 'Events & Live-Feed', group: 'ops' },
   { id: 'tickets', icon: '▣', label: 'Tickets & Check-in', group: 'ops' },
   { id: 'neco', icon: '💧', label: 'NECO & Auszahlung', group: 'ops' },

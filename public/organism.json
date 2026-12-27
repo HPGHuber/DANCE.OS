@@ -6,7 +6,7 @@
   "node": {
     "id": "dance.os",
     "name": "DANCE OS 2.0 — Less Admin. More Dance.",
-    "role": "Multi-Tenant Organizer OS · Auth & RBAC, Live Event Publishing, EUR/NECO Finance, Crew & Direct Payouts",
+    "role": "Multi-Tenant Organizer & Event-Location OS · Room & Tenant Management, Auth & RBAC, Live Event Publishing, EUR/NECO Finance",
     "liveUrl": "https://dance-os-delta.vercel.app/",
     "repository": "https://github.com/HPGHuber/DANCE.OS",
     "license": "AGPL-3.0-or-later",
@@ -21,14 +21,31 @@
     "eventsJson": "https://dance-os-delta.vercel.app/events.json",
     "dynamicEventsApi": "https://dance-os-delta.vercel.app/api/events",
     "deepLinks": {
+      "roteFabrikLocation": "https://dance-os-delta.vercel.app/?org=rote-fabrik-muenchen&page=venue",
+      "spiritWaveMunich": "https://dance-os-delta.vercel.app/?org=spiritwave-munich",
       "ecstaticDanceMunich": "https://dance-os-delta.vercel.app/?org=ecstatic-dance-munich",
       "homeMuenchen": "https://dance-os-delta.vercel.app/?org=home-muenchen",
       "liveCheckin": "https://dance-os-delta.vercel.app/?org=ecstatic-dance-munich&page=tickets",
-      "necoPayouts": "https://dance-os-delta.vercel.app/?org=ecstatic-dance-munich&page=neco",
-      "financeExport": "https://dance-os-delta.vercel.app/?org=ecstatic-dance-munich&page=finance"
+      "financeExport": "https://dance-os-delta.vercel.app/?org=rote-fabrik-muenchen&page=finance"
     }
   },
   "pilotOrganizations": [
+    {
+      "name": "Rote Fabrik München (Event Location · KUPA e.V.)",
+      "handle": "rote-fabrik-muenchen",
+      "spaceId": "rote-fabrik-muenchen",
+      "website": "https://www.rote-fabrik.de/",
+      "danceOsUrl": "https://dance-os-delta.vercel.app/?org=rote-fabrik-muenchen&page=venue",
+      "bridgeUrl": "https://neco.web.app/spiritheaven?org=rote-fabrik-muenchen"
+    },
+    {
+      "name": "SpiritWave München (VISH & Team)",
+      "handle": "spiritwave-munich",
+      "spaceId": "spiritwave-munich",
+      "website": "https://spiritwave.de/",
+      "danceOsUrl": "https://dance-os-delta.vercel.app/?org=spiritwave-munich",
+      "bridgeUrl": "https://neco.web.app/spiritheaven?org=spiritwave-munich"
+    },
     {
       "name": "Ecstatic Dance Munich",
       "handle": "ecstatic-dance-munich",

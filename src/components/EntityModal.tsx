@@ -1,5 +1,13 @@
 import { useState } from 'react';
-import type { EventDoc, OrganizationDoc, OrgRole, ShiftDoc } from '../types';
+import type {
+  EventDoc,
+  OrganizationDoc,
+  OrgRole,
+  RoomBookingDoc,
+  RoomDoc,
+  ShiftDoc,
+  TenantDoc,
+} from '../types';
 import { formatDateDE, todayBerlinISO } from '../utils/dates';
 
 export type ModalKind =
@@ -13,12 +21,17 @@ export type ModalKind =
   | { type: 'artist' }
   | { type: 'finance' }
   | { type: 'compliance' }
-  | { type: 'invite' };
+  | { type: 'invite' }
+  | { type: 'room'; edit?: RoomDoc }
+  | { type: 'tenant'; edit?: TenantDoc }
+  | { type: 'roomBooking'; edit?: RoomBookingDoc };
 
 interface EntityModalProps {
   modal: ModalKind;
   org: OrganizationDoc;
   events: EventDoc[];
+  rooms: RoomDoc[];
+  tenants: TenantDoc[];
   userRole: OrgRole | null;
   onClose: () => void;
   onSubmit: (modal: NonNullable<ModalKind>, formData: Record<string, string>) => Promise<void>;
@@ -28,6 +41,8 @@ export function EntityModal({
   modal,
   org,
   events,
+  rooms,
+  tenants,
   userRole,
   onClose,
   onSubmit,
@@ -47,6 +62,10 @@ export function EntityModal({
     finance: 'Finanzbuchung erfassen (EUR / NECO)',
     compliance: 'Nachweis / Dokumentation anlegen',
     invite: 'Team-Mitglied per E-Mail einladen',
+    room: modal.type === 'room' && modal.edit ? 'Raum bearbeiten' : 'Neuen Raum anlegen',
+    tenant: modal.type === 'tenant' && modal.edit ? 'Mieter bearbeiten' : 'Neuen Mieter / Veranstalter anlegen',
+    roomBooking:
+      modal.type === 'roomBooking' && modal.edit ? 'Raumbuchung bearbeiten' : 'Neue Raumbuchung / Vermietung anlegen',
   };
 
   async function handleFormSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -500,6 +519,246 @@ export function EntityModal({
                   <option value="crew_lead">Crew-Leitung</option>
                   <option value="volunteer">Volunteer / Crew</option>
                 </select>
+              </div>
+            </>
+          )}
+
+          {modal.type === 'room' && (
+            <>
+              <div className="field">
+                <label>Raum-Name</label>
+                <input
+                  name="name"
+                  defaultValue={modal.edit?.name || ''}
+                  placeholder="z. B. Haupt-Tanzraum (200 m² Schwingboden)"
+                  required
+                />
+              </div>
+              <div className="formrow">
+                <div className="field">
+                  <label>Fläche (m²)</label>
+                  <input name="areaSqm" type="number" min={0} defaultValue={modal.edit?.areaSqm ?? 200} required />
+                </div>
+                <div className="field">
+                  <label>Kapazität (Personen)</label>
+                  <input name="capacity" type="number" min={1} defaultValue={modal.edit?.capacity ?? 120} required />
+                </div>
+                <div className="field">
+                  <label>Status</label>
+                  <select name="status" defaultValue={modal.edit?.status || 'Verfügbar'}>
+                    <option value="Verfügbar">Verfügbar</option>
+                    <option value="Wartung">Wartung</option>
+                    <option value="Gesperrt">Gesperrt</option>
+                  </select>
+                </div>
+              </div>
+              <div className="formrow">
+                <div className="field">
+                  <label>Stundensatz (€)</label>
+                  <input name="hourlyRateEur" type="number" min={0} step="1" defaultValue={modal.edit?.hourlyRateEur ?? 0} />
+                </div>
+                <div className="field">
+                  <label>Abendpauschale (€)</label>
+                  <input name="eveningRateEur" type="number" min={0} step="1" defaultValue={modal.edit?.eveningRateEur ?? 0} />
+                </div>
+                <div className="field">
+                  <label>Wochenende (€)</label>
+                  <input name="weekendRateEur" type="number" min={0} step="1" defaultValue={modal.edit?.weekendRateEur ?? 0} />
+                </div>
+              </div>
+              <div className="field">
+                <label>Ausstattung &amp; Besonderheiten</label>
+                <textarea
+                  name="amenities"
+                  rows={3}
+                  defaultValue={modal.edit?.amenities || ''}
+                  placeholder="z. B. Eichenparkett-Schwingboden, Fußbodenheizung, Musikanlage, Lichtkuppeln..."
+                />
+              </div>
+            </>
+          )}
+
+          {modal.type === 'tenant' && (
+            <>
+              <div className="field">
+                <label>Mieter / Veranstaltungsformat</label>
+                <input
+                  name="name"
+                  defaultValue={modal.edit?.name || ''}
+                  placeholder="z. B. SpiritWave München (VISH & Team)"
+                  required
+                />
+              </div>
+              <div className="formrow">
+                <div className="field">
+                  <label>Ansprechperson</label>
+                  <input name="contactName" defaultValue={modal.edit?.contactName || ''} placeholder="Name" required />
+                </div>
+                <div className="field">
+                  <label>Kontakt-E-Mail (optional)</label>
+                  <input name="contactEmail" type="email" defaultValue={modal.edit?.contactEmail || ''} placeholder="name@..." />
+                </div>
+              </div>
+              <div className="formrow">
+                <div className="field">
+                  <label>Telefon (optional)</label>
+                  <input name="phone" defaultValue={modal.edit?.phone || ''} placeholder="+49..." />
+                </div>
+                <div className="field">
+                  <label>Verknüpftes DANCE OS Handle (optional)</label>
+                  <input
+                    name="linkedOrgHandle"
+                    defaultValue={modal.edit?.linkedOrgHandle || ''}
+                    placeholder="z. B. spiritwave-munich"
+                  />
+                </div>
+              </div>
+              <div className="formrow">
+                <div className="field">
+                  <label>Abrechnungsmodell</label>
+                  <select name="billingModel" defaultValue={modal.edit?.billingModel || 'Pauschale'}>
+                    <option value="Pauschale">Pauschale</option>
+                    <option value="Umsatzbeteiligung">Umsatzbeteiligung</option>
+                    <option value="Stundensatz">Stundensatz</option>
+                    <option value="Kooperation">Kooperation</option>
+                  </select>
+                </div>
+                <div className="field">
+                  <label>Standard-Miete (€)</label>
+                  <input name="defaultRateEur" type="number" min={0} step="1" defaultValue={modal.edit?.defaultRateEur ?? 0} />
+                </div>
+              </div>
+              <div className="formrow">
+                <div className="field">
+                  <label>Schlüsselzugang</label>
+                  <select name="keyAccess" defaultValue={modal.edit?.keyAccess || 'Übergabe'}>
+                    <option value="Eigen-Schlüssel">Eigen-Schlüssel</option>
+                    <option value="Übergabe">Übergabe</option>
+                    <option value="Code">Code</option>
+                  </select>
+                </div>
+                <div className="field">
+                  <label>Status</label>
+                  <select name="status" defaultValue={modal.edit?.status || 'Gastmieter'}>
+                    <option value="Stammmieter">Stammmieter</option>
+                    <option value="Gastmieter">Gastmieter</option>
+                    <option value="Anfrage">Anfrage</option>
+                    <option value="Pausiert">Pausiert</option>
+                  </select>
+                </div>
+              </div>
+              <div className="field">
+                <label>Notizen / Vereinbarungen</label>
+                <textarea name="notes" rows={2} defaultValue={modal.edit?.notes || ''} placeholder="Turnus, Übergabezeiten, Besonderheiten..." />
+              </div>
+            </>
+          )}
+
+          {modal.type === 'roomBooking' && (
+            <>
+              <div className="formrow">
+                <div className="field">
+                  <label>Raum</label>
+                  <select name="roomId" defaultValue={modal.edit?.roomId || rooms[0]?.id || 'default-room'} required>
+                    {rooms.length ? (
+                      rooms.map((r) => (
+                        <option key={r.id} value={r.id}>
+                          {r.name}
+                        </option>
+                      ))
+                    ) : (
+                      <option value="default-room">Hauptraum</option>
+                    )}
+                  </select>
+                </div>
+                <div className="field">
+                  <label>Mieter auswählen (optional)</label>
+                  <select name="tenantId" defaultValue={modal.edit?.tenantId || ''}>
+                    <option value="">Freie Eingabe / Einmal-Mieter</option>
+                    {tenants.map((t) => (
+                      <option key={t.id} value={t.id}>
+                        {t.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+              <div className="formrow">
+                <div className="field">
+                  <label>Mieter-Name (falls freie Eingabe)</label>
+                  <input
+                    name="tenantName"
+                    defaultValue={modal.edit?.tenantName || tenants[0]?.name || ''}
+                    placeholder="z. B. SpiritWave München"
+                    required
+                  />
+                </div>
+                <div className="field">
+                  <label>Veranstaltungstitel</label>
+                  <input
+                    name="eventTitle"
+                    defaultValue={modal.edit?.eventTitle || ''}
+                    placeholder="z. B. SpiritWave Sonntag"
+                    required
+                  />
+                </div>
+              </div>
+              <div className="formrow">
+                <div className="field">
+                  <label>Datum</label>
+                  <input name="date" type="date" defaultValue={modal.edit?.date || todayBerlinISO()} required />
+                </div>
+                <div className="field">
+                  <label>Von (HH:MM)</label>
+                  <input name="startTime" type="time" defaultValue={modal.edit?.startTime || '18:00'} required />
+                </div>
+                <div className="field">
+                  <label>Bis (HH:MM)</label>
+                  <input name="endTime" type="time" defaultValue={modal.edit?.endTime || '22:30'} required />
+                </div>
+              </div>
+              <div className="formrow">
+                <div className="field">
+                  <label>Raummiete EUR (€)</label>
+                  <input name="rentEur" type="number" min={0} step="1" defaultValue={modal.edit?.rentEur ?? 0} />
+                </div>
+                <div className="field">
+                  <label>Raummiete NECO</label>
+                  <input name="rentNeco" type="number" min={0} step="1" defaultValue={modal.edit?.rentNeco ?? 0} />
+                </div>
+                <div className="field">
+                  <label>Kaution (€)</label>
+                  <input name="depositEur" type="number" min={0} step="1" defaultValue={modal.edit?.depositEur ?? 0} />
+                </div>
+              </div>
+              <div className="formrow">
+                <div className="field">
+                  <label>Buchungsstatus</label>
+                  <select name="status" defaultValue={modal.edit?.status || 'Bestätigt'}>
+                    <option value="Anfrage">Anfrage</option>
+                    <option value="Reserviert">Reserviert</option>
+                    <option value="Bestätigt">Bestätigt</option>
+                    <option value="Abgerechnet">Abgerechnet</option>
+                    <option value="Storniert">Storniert</option>
+                  </select>
+                </div>
+                <div className="field">
+                  <label>Zahlungsstatus</label>
+                  <select name="paymentStatus" defaultValue={modal.edit?.paymentStatus || 'Offen'}>
+                    <option value="Offen">Offen</option>
+                    <option value="Angezahlt">Angezahlt</option>
+                    <option value="Bezahlt">Bezahlt</option>
+                  </select>
+                </div>
+              </div>
+              <div className="field">
+                <label>Aufbau-, Technik- &amp; Übergabehinweise</label>
+                <textarea
+                  name="setupNotes"
+                  rows={2}
+                  defaultValue={modal.edit?.setupNotes || ''}
+                  placeholder="z. B. Lichtkuppeln abdunkeln, Teeküche nutzen, Übergabe um 18:00..."
+                />
               </div>
             </>
           )}
