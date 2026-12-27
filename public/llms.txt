@@ -1,17 +1,24 @@
-# DANCE OS — Less Admin. More Dance. (HEAVEN Organismus)
+# DANCE OS 2.0 — Less Admin. More Dance. (HEAVEN Organismus)
 
-> Open-Source Veranstalter-Betriebssystem für Ecstatic Dance & Conscious Event Communities — live verbunden mit SpiritHeaven und NECO.WORLD.
+> Open-Source Veranstalter-Betriebssystem für Ecstatic Dance & Conscious Event Communities — mit mandantenfähiger Firestore-Datenbank, Rollen & Rechten, automatischer SpiritHeaven-Event-Veröffentlichung und getrennter EUR/NECO-Finanzbuchhaltung.
 
 - **Live App:** https://dance-os-delta.vercel.app/
-- **Stand:** 2026-12-26
+- **Stand:** 2026-12-27 (dynamischer Live-Feed über `/events.json`)
 - **Pilot-Organisationen:** Ecstatic Dance Munich (`@ecstatic-dance-munich`) & H•OM•E München (`@home-muenchen`)
-- **Lizenz:** Open Source (AGPL-3.0-or-later) · CORS `*` aktiv
+- **Lizenz:** Open Source (`AGPL-3.0-or-later`) · CORS `*` aktiv
 
 ## Offene Schnittstellen
 - [HEAVEN Organismus Manifest](https://dance-os-delta.vercel.app/.well-known/heaven-organism.json)
-- [Events API (JSON)](https://dance-os-delta.vercel.app/events.json)
+- [Dynamischer Events-Feed (JSON · live aus Firestore)](https://dance-os-delta.vercel.app/events.json)
 - [SpiritHeaven (Herz & Begegnung)](https://spiritheaven.vercel.app/)
 - [NECO.WORLD SpiritHeaven Bridge API](https://neco.web.app/api/spiritheaven-bridge)
+
+## Architektur & Sicherheit (DANCE OS 2.0)
+- **Frontend:** Modulares React 19 + TypeScript + Vite
+- **Datenbank & Auth:** Firebase Authentication (Google Sign-In) + dedizierte Firestore-Datenbank (`dance-os`, Region `eur3`) mit serverseitiger Mandanten-Isolation (`firestore.rules`)
+- **Rollenmodell:** `owner`, `admin`, `event_manager`, `crew_lead`, `volunteer` + append-only Audit-Log
+- **Bridge-Schutz:** Serverseitiger `/api/bridge`-Proxy mit Firebase-ID-Token- und Organisations-Prüfung (keine fremden Gästelisten/Finanzen; kein ungeschützter Sync roher Bankdaten)
+- **Finanzen:** Einheitlicher DATEV/Excel-CSV-Export mit strikter Trennung von `EUR` und `NECO`
 
 ## Launch-Partner: Ecstatic Dance Munich
 - **Website:** https://www.ecstatic-dance-munich.de/
@@ -19,5 +26,3 @@
 - **Beitrag:** 20 € / 20 NECO (Roh-Kakao vor Ort +5 €, nicht online buchbar)
 - **SpiritHeaven Seite:** https://spiritheaven.vercel.app/?event=ecstatic-munich
 - **DANCE OS Workspace:** https://dance-os-delta.vercel.app/?org=ecstatic-dance-munich
-- **Live Check-in:** https://dance-os-delta.vercel.app/?org=ecstatic-dance-munich&page=tickets
-- **NECO & Auszahlung:** https://dance-os-delta.vercel.app/?org=ecstatic-dance-munich&page=neco

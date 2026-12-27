@@ -2,11 +2,11 @@
   "schema": "heaven-organism/v1",
   "name": "HEAVEN Organismus",
   "motto": "All is Sacred. All is Unique. All is Connected.",
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-27",
   "node": {
     "id": "dance.os",
-    "name": "DANCE OS — Less Admin. More Dance.",
-    "role": "Organizer Operations Layer · Live Ticketing, Door Check-in, Crew, Cacao & Direct Payouts",
+    "name": "DANCE OS 2.0 — Less Admin. More Dance.",
+    "role": "Multi-Tenant Organizer OS · Auth & RBAC, Live Event Publishing, EUR/NECO Finance, Crew & Direct Payouts",
     "liveUrl": "https://dance-os-delta.vercel.app/",
     "repository": "https://github.com/HPGHuber/DANCE.OS",
     "license": "AGPL-3.0-or-later",
@@ -19,11 +19,13 @@
     "organismManifest": "https://dance-os-delta.vercel.app/organism.json",
     "wellKnownManifest": "https://dance-os-delta.vercel.app/.well-known/heaven-organism.json",
     "eventsJson": "https://dance-os-delta.vercel.app/events.json",
+    "dynamicEventsApi": "https://dance-os-delta.vercel.app/api/events",
     "deepLinks": {
       "ecstaticDanceMunich": "https://dance-os-delta.vercel.app/?org=ecstatic-dance-munich",
       "homeMuenchen": "https://dance-os-delta.vercel.app/?org=home-muenchen",
       "liveCheckin": "https://dance-os-delta.vercel.app/?org=ecstatic-dance-munich&page=tickets",
-      "necoPayouts": "https://dance-os-delta.vercel.app/?org=ecstatic-dance-munich&page=neco"
+      "necoPayouts": "https://dance-os-delta.vercel.app/?org=ecstatic-dance-munich&page=neco",
+      "financeExport": "https://dance-os-delta.vercel.app/?org=ecstatic-dance-munich&page=finance"
     }
   },
   "pilotOrganizations": [
@@ -71,7 +73,7 @@
     },
     {
       "id": "dance.os",
-      "name": "DANCE OS",
+      "name": "DANCE OS 2.0",
       "liveUrl": "https://dance-os-delta.vercel.app/",
       "wellKnown": "https://dance-os-delta.vercel.app/.well-known/heaven-organism.json",
       "repository": "https://github.com/HPGHuber/DANCE.OS",

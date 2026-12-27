@@ -1,0 +1,288 @@
+{
+  "schema": "dance-os.firestore-blueprint/v2",
+  "projectId": "neco-510719",
+  "firestoreDatabaseId": "dance-os",
+  "license": "AGPL-3.0-or-later",
+  "multiTenancy": {
+    "model": "strict-organization-subcollections",
+    "roles": ["owner", "admin", "event_manager", "crew_lead", "volunteer"],
+    "principles": [
+      "Every tenant record lives under /organizations/{orgId}/...",
+      "No client-side-only isolation: all private collections enforce server-side org membership & role checks",
+      "Only public org metadata and events with published == true are publicly readable",
+      "Private payoutSettings, finances, compliance, invites, members, shifts, tasks, inventory, artists, and auditLogs are never publicly readable",
+      "auditLogs are strictly append-only (no update or delete)"
+    ]
+  },
+  "collections": {
+    "users/{uid}": {
+      "description": "Signed-in user profile and active organization preference.",
+      "access": {
+        "read": "self only (request.auth.uid == uid)",
+        "create": "self only, uid matches path",
+        "update": "self only, uid immutable",
+        "delete": "self only"
+      },
+      "fields": {
+        "uid": "string (immutable, == uid)",
+        "email": "string (optional, max 200)",
+        "displayName": "string (max 120)",
+        "photoURL": "string (optional, max 500)",
+        "activeOrgId": "string (optional, max 80)",
+        "createdAt": "timestamp",
+        "updatedAt": "timestamp"
+      }
+    },
+    "organizations/{orgId}": {
+      "description": "Public organization profile (NO IBAN, BIC, Stripe secrets, or private emails).",
+      "access": {
+        "read": "public (for SpiritHeaven feed & public directory)",
+        "create": "authenticated user setting ownerId == request.auth.uid",
+        "update": "org owner or admin; ownerId can only be changed by current owner",
+        "delete": "org owner only (resource.data.ownerId == request.auth.uid)"
+      },
+      "fields": {
+        "id": "string (== orgId, max 80)",
+        "slug": "string (lowercase slug, max 80)",
+        "name": "string (1..120)",
+        "handle": "string (lowercase handle, 2..60)",
+        "spaceId": "string (max 80)",
+        "venue": "string (max 200)",
+        "venueNote": "string (optional, max 300)",
+        "website": "string (optional, max 300)",
+        "telegram": "string (optional, max 200)",
+        "kakaoNote": "string (optional, max 300)",
+        "ticketPriceEur": "number (0..10000)",
+        "capacity": "number (1..50000)",
+        "ownerId": "string (uid)",
+        "createdAt": "timestamp",
+        "updatedAt": "timestamp"
+      }
+    },
+    "organizations/{orgId}/members/{memberUid}": {
+      "description": "Organization membership & RBAC role assignment.",
+      "access": {
+        "read": "org members (isOrgMember) or self (request.auth.uid == memberUid)",
+        "create": "org owner (any role except duplicate owner transfer), org admin (event_manager/crew_lead/volunteer), bootstrap self-owner when org.ownerId == request.auth.uid, OR invited user claiming a matching verified-email invite doc with exact invited role",
+        "update": "org owner (any role), org admin (non-owner targets only, cannot promote to owner); self cannot escalate role",
+        "delete": "org owner (any non-self), org admin (non-owner targets), or non-owner member removing self"
+      },
+      "fields": {
+        "uid": "string (== memberUid)",
+        "email": "string (max 200)",
+        "displayName": "string (max 120)",
+        "role": "enum: owner | admin | event_manager | crew_lead | volunteer",
+        "invitedBy": "string (uid, max 128)",
+        "joinedAt": "timestamp",
+        "updatedAt": "timestamp"
+      }
+    },
+    "organizations/{orgId}/invites/{emailLower}": {
+      "description": "Pending email invitations for new org team members.",
+      "access": {
+        "read": "org owner/admin, or authenticated user whose verified email matches emailLower",
+        "create": "org owner (admin/event_manager/crew_lead/volunteer) or org admin (event_manager/crew_lead/volunteer)",
+        "update": "org owner or org admin (admin cannot set role to admin/owner)",
+        "delete": "org owner, org admin, or invited user claiming their invite"
+      },
+      "fields": {
+        "email": "string (lowercase, == emailLower, max 200)",
+        "role": "enum: admin | event_manager | crew_lead | volunteer",
+        "invitedBy": "string (uid)",
+        "createdAt": "timestamp"
+      }
+    },
+    "organizations/{orgId}/payoutSettings/{settingId}": {
+      "description": "Private organizer payout & NECO Bridge configuration (masked display info; never public).",
+      "access": {
+        "read": "org owner or admin ONLY",
+        "create": "org owner or admin ONLY",
+        "update": "org owner or admin ONLY",
+        "delete": "org owner ONLY"
+      },
+      "fields": {
+        "orgId": "string (== orgId)",
+        "accountHolder": "string (max 120)",
+        "contactEmail": "string (optional, max 200)",
+        "payoutMethod": "enum: sepa_wero_direct | stripe_connect | sumup_door",
+        "necoMode": "enum: hybrid | neco_community | eur_only",
+        "necoQuotaMax": "number (0..50000)",
+        "capacityMax": "number (1..50000)",
+        "ibanHint": "string (optional, max 40, masked/hint only)",
+        "weroAlias": "string (optional, max 120)",
+        "bridgeVerified": "bool",
+        "updatedBy": "string (uid)",
+        "updatedAt": "timestamp"
+      }
+    },
+    "organizations/{orgId}/events/{eventId}": {
+      "description": "Organization events. Published events feed public /events.json & SpiritHeaven automatically.",
+      "access": {
+        "read": "public ONLY when resource.data.published == true; org members can read all org events (including drafts)",
+        "create": "org owner, admin, or event_manager",
+        "update": "org owner, admin, or event_manager",
+        "delete": "org owner or admin"
+      },
+      "fields": {
+        "orgId": "string (== orgId)",
+        "orgHandle": "string (max 80)",
+        "spaceId": "string (max 80)",
+        "name": "string (1..180)",
+        "date": "string (YYYY-MM-DD)",
+        "time": "string (1..80)",
+        "venue": "string (1..200)",
+        "region": "string (max 80)",
+        "category": "string (max 60)",
+        "priceEur": "number (0..10000)",
+        "priceNeco": "number (0..10000)",
+        "priceNote": "string (optional, max 160)",
+        "capacity": "number (1..50000)",
+        "status": "enum: Entwurf | Live auf SpiritHeaven | Ausverkauft | Abgesagt",
+        "published": "bool",
+        "url": "string (optional, max 300)",
+        "createdBy": "string (uid)",
+        "updatedBy": "string (uid)",
+        "createdAt": "timestamp",
+        "updatedAt": "timestamp"
+      }
+    },
+    "organizations/{orgId}/shifts/{shiftId}": {
+      "description": "Volunteer and crew shifts per event.",
+      "access": {
+        "read": "org members only",
+        "create": "org owner, admin, event_manager, or crew_lead",
+        "update": "org owner/admin/event_manager/crew_lead, OR volunteer claiming an unassigned shift (only setting person, assignedUid == auth.uid, status, updatedAt)",
+        "delete": "org owner, admin, event_manager, or crew_lead"
+      },
+      "fields": {
+        "orgId": "string (== orgId)",
+        "eventId": "string (max 100)",
+        "role": "string (1..120)",
+        "person": "string (max 120)",
+        "assignedUid": "string (optional, max 128)",
+        "time": "string (1..60)",
+        "status": "enum: Offen | Bestätigt | Erledigt",
+        "updatedAt": "timestamp"
+      }
+    },
+    "organizations/{orgId}/tasks/{taskId}": {
+      "description": "Event preparation and operations checklists.",
+      "access": {
+        "read": "org members only",
+        "create": "org owner, admin, event_manager, or crew_lead",
+        "update": "org owner/admin/event_manager/crew_lead, OR any org member toggling done + updatedBy + updatedAt only",
+        "delete": "org owner, admin, event_manager, or crew_lead"
+      },
+      "fields": {
+        "orgId": "string (== orgId)",
+        "eventId": "string (max 100)",
+        "name": "string (1..240)",
+        "group": "string (1..60)",
+        "done": "bool",
+        "updatedBy": "string (uid)",
+        "updatedAt": "timestamp"
+      }
+    },
+    "organizations/{orgId}/inventory/{itemId}": {
+      "description": "Cacao, ritual, and bar stock tracking.",
+      "access": {
+        "read": "org members only",
+        "create": "org owner, admin, event_manager, or crew_lead",
+        "update": "org owner/admin/event_manager/crew_lead, OR volunteer updating qty + updatedBy + updatedAt only",
+        "delete": "org owner, admin, event_manager, or crew_lead"
+      },
+      "fields": {
+        "orgId": "string (== orgId)",
+        "name": "string (1..140)",
+        "category": "string (1..60)",
+        "qty": "number (0..100000)",
+        "unit": "string (1..30)",
+        "min": "number (0..100000)",
+        "updatedBy": "string (uid)",
+        "updatedAt": "timestamp"
+      }
+    },
+    "organizations/{orgId}/artists/{artistId}": {
+      "description": "Artists & DJs lineup and internal fee agreements (hidden from volunteers & public).",
+      "access": {
+        "read": "org owner, admin, event_manager, or crew_lead",
+        "create": "org owner, admin, or event_manager",
+        "update": "org owner, admin, or event_manager",
+        "delete": "org owner or admin"
+      },
+      "fields": {
+        "orgId": "string (== orgId)",
+        "name": "string (1..140)",
+        "role": "string (1..100)",
+        "eventId": "string (max 100)",
+        "feeEur": "number (0..100000)",
+        "feeNeco": "number (0..100000)",
+        "status": "enum: Angefragt | Bestätigt | Abgerechnet",
+        "updatedBy": "string (uid)",
+        "updatedAt": "timestamp"
+      }
+    },
+    "organizations/{orgId}/finances/{entryId}": {
+      "description": "Manual income & expenses with strict EUR vs NECO currency separation for unified DATEV/CSV exports.",
+      "access": {
+        "read": "org owner, admin, or event_manager",
+        "create": "org owner or admin",
+        "update": "org owner or admin",
+        "delete": "org owner or admin"
+      },
+      "fields": {
+        "orgId": "string (== orgId)",
+        "eventId": "string (optional, max 100)",
+        "date": "string (YYYY-MM-DD)",
+        "kind": "enum: income | expense",
+        "currency": "enum: EUR | NECO",
+        "amount": "number (0..1000000)",
+        "category": "string (1..80)",
+        "label": "string (1..200)",
+        "receiptRef": "string (optional, max 120)",
+        "createdBy": "string (uid)",
+        "createdAt": "timestamp",
+        "updatedAt": "timestamp"
+      }
+    },
+    "organizations/{orgId}/compliance/{docId}": {
+      "description": "Music setlist & rights documentation, liability insurance, venue safety, and annual transparency records.",
+      "access": {
+        "read": "org owner, admin, or event_manager",
+        "create": "org owner or admin",
+        "update": "org owner or admin",
+        "delete": "org owner or admin"
+      },
+      "fields": {
+        "orgId": "string (== orgId)",
+        "category": "enum: music_docs | insurance | tax_receipts | venue_safety | transparency",
+        "title": "string (1..180)",
+        "status": "enum: Offen | In Prüfung | Dokumentiert | Erledigt",
+        "dueDate": "string (optional, YYYY-MM-DD or empty)",
+        "reference": "string (optional, max 160)",
+        "notes": "string (optional, max 600)",
+        "updatedBy": "string (uid)",
+        "updatedAt": "timestamp"
+      }
+    },
+    "organizations/{orgId}/auditLogs/{logId}": {
+      "description": "Append-only organization audit log.",
+      "access": {
+        "read": "org owner or admin",
+        "create": "any org member, with actorUid == request.auth.uid and orgId == orgId",
+        "update": "DENIED (immutable)",
+        "delete": "DENIED (immutable)"
+      },
+      "fields": {
+        "orgId": "string (== orgId)",
+        "actorUid": "string (== request.auth.uid)",
+        "actorEmail": "string (optional, max 200)",
+        "action": "string (1..80)",
+        "entityType": "string (1..60)",
+        "entityId": "string (max 100)",
+        "summary": "string (1..300)",
+        "createdAt": "timestamp"
+      }
+    }
+  }
+}

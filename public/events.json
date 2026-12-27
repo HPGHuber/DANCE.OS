@@ -2,9 +2,10 @@
   "schema": "spiritheaven.events/v1",
   "organism": "HEAVEN Organismus",
   "source": "https://dance-os-delta.vercel.app",
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-27",
+  "timezone": "Europe/Berlin",
   "language": "de",
-  "license": "Open Source / Open Data (AGPL-3.0 / Apache-2.0)",
+  "license": "AGPL-3.0-or-later",
   "organizations": [
     {
       "handle": "ecstatic-dance-munich",
@@ -26,29 +27,31 @@
   ],
   "calendar": [
     {
-      "id": "edm-2026-12-26",
-      "day": "26",
+      "id": "home-2026-12-31",
+      "date": "2026-12-31",
+      "day": "31",
       "month": "DEZ",
-      "weekday": "SA",
-      "bucket": "weekend",
-      "badge": "HEUTE",
-      "category": "Ecstatic Dance",
-      "title": "Ecstatic Dance Munich · OSHIBOBO – Rauhnacht Special (2. Feiertag)",
-      "time": "18:30 – 21:15 Uhr (Einlass 18:00)",
-      "venue": "Clemensstr. 100 · Schwabing",
+      "weekday": "DO",
+      "bucket": "silvester",
+      "badge": "SILVESTER",
+      "category": "Silvester",
+      "title": "Silvester @ H•OM•E 2026 (Alkoholfrei)",
+      "time": "18:00 – 05:00 Uhr",
+      "venue": "H'OM'E · Resonance Hall",
       "region": "München",
-      "priceEur": 20,
-      "priceNeco": 20,
-      "priceNote": "Roh-Kakao vor Ort +5 €",
-      "spaceId": "ecstatic-munich",
-      "organizerHandle": "ecstatic-dance-munich",
-      "dateLabel": "Sa., 26. Dez 2026 · 18:30 – 21:15 Uhr · OSHIBOBO – Rauhnacht Special (2. Weihnachtsfeiertag)",
-      "officialUrl": "https://www.ecstatic-dance-munich.de/",
-      "deepLink": "https://spiritheaven.vercel.app/?event=ecstatic-munich",
-      "necoPayUrl": "https://neco.web.app/?pay=ecstatic-dance-munich&amount=20&shop=Ecstatic%20Dance%20Munich%20OSHIBOBO"
+      "priceEur": 48,
+      "priceNeco": 48,
+      "priceNote": "Stufe 2 Normal",
+      "spaceId": "home-muenchen",
+      "organizerHandle": "home-muenchen",
+      "dateLabel": "Do., 31. Dez 2026 · 18:00 – 05:00 Uhr · Silvester @ H•OM•E 2026 (Alkoholfrei)",
+      "officialUrl": "https://h-om-e.eu/events/silvester-h-om-e-2026-983b835c",
+      "deepLink": "https://spiritheaven.vercel.app/?event=home-muenchen",
+      "necoPayUrl": "https://neco.web.app/?pay=home-muenchen&amount=48&shop=Silvester%20H%E2%80%A2OM%E2%80%A2E%202026"
     },
     {
       "id": "edm-2027-01-02",
+      "date": "2027-01-02",
       "day": "02",
       "month": "JAN",
       "weekday": "SA",
@@ -71,6 +74,7 @@
     },
     {
       "id": "edm-2027-01-09",
+      "date": "2027-01-09",
       "day": "09",
       "month": "JAN",
       "weekday": "SA",
@@ -93,6 +97,7 @@
     },
     {
       "id": "edm-2027-01-16",
+      "date": "2027-01-16",
       "day": "16",
       "month": "JAN",
       "weekday": "SA",
@@ -115,6 +120,7 @@
     },
     {
       "id": "edm-2027-01-23",
+      "date": "2027-01-23",
       "day": "23",
       "month": "JAN",
       "weekday": "SA",
@@ -137,6 +143,7 @@
     },
     {
       "id": "edm-2027-01-30",
+      "date": "2027-01-30",
       "day": "30",
       "month": "JAN",
       "weekday": "SA",
@@ -156,28 +163,6 @@
       "officialUrl": "https://www.ecstatic-dance-munich.de/",
       "deepLink": "https://spiritheaven.vercel.app/?event=ecstatic-munich",
       "necoPayUrl": "https://neco.web.app/?pay=ecstatic-dance-munich&amount=20&shop=Ecstatic%20Dance%20Munich%20JULI"
-    },
-    {
-      "id": "home-2026-12-31",
-      "day": "31",
-      "month": "DEZ",
-      "weekday": "DO",
-      "bucket": "silvester",
-      "badge": "SILVESTER",
-      "category": "Silvester",
-      "title": "Silvester @ H•OM•E 2026 (Alkoholfrei)",
-      "time": "18:00 – 05:00 Uhr",
-      "venue": "H'OM'E · Resonance Hall",
-      "region": "München",
-      "priceEur": 48,
-      "priceNeco": 48,
-      "priceNote": "Stufe 2 Normal",
-      "spaceId": "home-muenchen",
-      "organizerHandle": "home-muenchen",
-      "dateLabel": "Do., 31. Dez 2026 · 18:00 – 05:00 Uhr · Silvester @ H•OM•E 2026 (Stufe 2 Normal · 48 €)",
-      "officialUrl": "https://h-om-e.eu/events/silvester-h-om-e-2026-983b835c",
-      "deepLink": "https://spiritheaven.vercel.app/?event=home-muenchen",
-      "necoPayUrl": "https://neco.web.app/?pay=home-muenchen&amount=48&shop=Silvester%20H%E2%80%A2OM%E2%80%A2E%202026"
     }
   ]
 }
